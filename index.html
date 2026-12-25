@@ -103,20 +103,12 @@
         <h1 id="title-main">丑時參拜之你是樹</h1>
         <p id="title-sub" class="subtitle">半夜兩點睡得好好的，又有人抱著鼻屎大的理由來釘我？！</p>
 
-        <div class="phase-preview">
-          <div class="phase-item">
-            <strong id="p1-title">第一階段</strong>
-            <span id="p1-desc">按 <kbd>A</kbd>/<kbd>D</kbd> 或 <kbd>←</kbd>/<kbd>→</kbd> 左右移動。</span>
-          </div>
-          <div class="phase-item">
-            <strong id="p2-title">第二階段</strong>
-            <span id="p2-desc">用 <kbd>WASD</kbd> 移動。</span>
-          </div>
-        </div>
+        <div class="move-desc" id="move-desc">按 <kbd>A</kbd>/<kbd>D</kbd> 或 <kbd>←</kbd>/<kbd>→</kbd> 左右移動，用 <kbd>WASD</kbd> 移動。</div>
 
         <div class="btn-row">
           <button id="btn-start" class="primary-btn">開始午夜求生</button>
           <button id="btn-gallery-title" class="secondary-btn">結局圖鑑 (<span id="gallery-count-title">0</span>/35)</button>
+          <button id="btn-records-title" class="secondary-btn">戰績記錄表</button>
         </div>
       </div>
     </div>
@@ -147,6 +139,20 @@
           <button id="btn-gallery-close" class="secondary-btn">關閉</button>
         </div>
         <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </div>
+
+    <!-- Records Overlay -->
+    <div id="records-screen" class="overlay hidden">
+      <div class="title-card records-card">
+        <div class="gallery-header">
+          <div>
+            <div class="tag" id="records-tag">戰績記錄表</div>
+            <h2 id="records-title">你的午夜戰績</h2>
+          </div>
+          <button id="btn-records-close" class="secondary-btn">關閉</button>
+        </div>
+        <div id="records-table" class="records-table"></div>
       </div>
     </div>
   </div>

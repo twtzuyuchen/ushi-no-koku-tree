@@ -694,8 +694,23 @@
   function saveStreak(val) {
     noDamageStreak = val;
     localStorage.setItem('ushi_nodmg_streak', String(val));
+    const st = loadStats();
+    if (val > st.bestStreak) { st.bestStreak = val; saveStats(st); }
     refreshStreakUI();
   }
+
+  const STATS_KEY = 'ushi_stats_v1';
+  function loadStats() {
+    try {
+      return Object.assign(
+        { plays: 0, wins: 0, losses: 0, perfects: 0, bossWins: 0, bestStreak: 0, lastResult: '', lastEnemy: '', lastAt: '' },
+        JSON.parse(localStorage.getItem(STATS_KEY) || '{}')
+      );
+    } catch (e) {
+      return { plays: 0, wins: 0, losses: 0, perfects: 0, bossWins: 0, bestStreak: 0, lastResult: '', lastEnemy: '', lastAt: '' };
+    }
+  }
+  function saveStats(st) { localStorage.setItem(STATS_KEY, JSON.stringify(st)); }
 
   const I18N = window.UshiI18n;
   const T = (k, ...a) => (I18N ? I18N.t(k, ...a) : k);
@@ -709,10 +724,11 @@
     document.getElementById('btn-lang').textContent = T('langBtn');
     document.getElementById('title-main').textContent = T('gameTitle');
     document.getElementById('title-sub').textContent = T('gameSubtitle');
-    document.getElementById('p1-title').textContent = T('p1Title');
-    document.getElementById('p1-desc').innerHTML = T('p1Desc');
-    document.getElementById('p2-title').textContent = T('p2Title');
-    document.getElementById('p2-desc').innerHTML = T('p2Desc');
+    document.getElementById('move-desc').innerHTML = T('moveDesc');
+    document.getElementById('btn-records-title').textContent = T('btnRecords');
+    document.getElementById('records-tag').textContent = T('recordsTag');
+    document.getElementById('records-title').textContent = T('recordsTitle');
+    document.getElementById('btn-records-close').textContent = T('btnClose');
     UI.btnStart.textContent = T('btnStart');
     UI.btnRestart.textContent = T('btnRestart');
     UI.btnGalleryClose.textContent = T('btnClose');
@@ -1722,6 +1738,7 @@
 
   function beginPhase1FromIntro() {
     clearTimeout(introAutoTimer);
+    const stPlay = loadStats(); stPlay.plays++; saveStats(stPlay);
     UI.introScreen.classList.add('hidden');
 
     state = {
@@ -1810,6 +1827,36 @@
   UI.btnGalleryClose.addEventListener('click', () => UI.galleryScreen.classList.add('hidden'));
   refreshGalleryCounts();
 
+  function openRecords() {
+    const st = loadStats();
+    const endingsCount = window.UshiEndings ? window.UshiEndings.getUnlockedSet().size : 0;
+    const endingsTotal = window.UshiEndings ? window.UshiEndings.getAllEndingsList().length : 35;
+    const decided = st.wins + st.losses;
+    const winRate = decided ? `${Math.round((st.wins / decided) * 100)}%` : '—';
+    const last = st.lastResult
+      ? `${st.lastResult === 'win' ? T('recWin') : T('recLoss')}｜${st.lastEnemy}`
+      : T('recNone');
+    const rows = [
+      [T('recPlays'), st.plays],
+      [T('recWins'), st.wins],
+      [T('recLosses'), st.losses],
+      [T('recWinRate'), winRate],
+      [T('recPerfects'), st.perfects],
+      [T('recStreakNow'), `${noDamageStreak} / 3`],
+      [T('recStreakBest'), st.bestStreak],
+      [T('recBossWins'), st.bossWins],
+      [T('recEndings'), `${endingsCount} / ${endingsTotal}`],
+      [T('recLast'), last],
+    ];
+    document.getElementById('records-table').innerHTML = rows
+      .map(([k, v]) => `<div class="records-row"><span class="records-key">${k}</span><span class="records-val">${v}</span></div>`)
+      .join('');
+    document.getElementById('records-screen').classList.remove('hidden');
+  }
+  document.getElementById('btn-records-title').addEventListener('click', openRecords);
+  document.getElementById('btn-records-close').addEventListener('click', () =>
+    document.getElementById('records-screen').classList.add('hidden'));
+
   function drawMinimap() {
     const ctx = UI.minimap.getContext('2d');
     const mw = UI.minimap.width;
@@ -1872,6 +1919,15 @@
 
     let endingObj;
     const perfect = won && state.hp === state.maxHp;
+
+    const stEnd = loadStats();
+    if (won) stEnd.wins++; else stEnd.losses++;
+    if (perfect) stEnd.perfects++;
+    if (won && currentEnemy.isHiddenBoss) stEnd.bossWins++;
+    stEnd.lastResult = won ? 'win' : 'loss';
+    stEnd.lastEnemy = currentEnemy.name;
+    stEnd.lastAt = new Date().toISOString();
+    saveStats(stEnd);
 
     if (won) {
       sfx.win();
