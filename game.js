@@ -18,15 +18,15 @@
       name: '唐揚雞原教旨主義者',
       motive: '「他連問都沒問，就把檸檬汁擠在整盤唐揚雞上…我明明想先吃原味的！！」',
       moveName: '【暴走檸檬酸液】',
-      moveDesc: '噴射酸檸檬汁＋地上留酸液緩速池',
+      moveDesc: '拋物線丟檸檬，落地爆開酸液緩速池',
       robeColor: '#fffbeb',
     },
     {
       id: 'architect',
       name: '對稱強迫症建築師',
       motive: '「建築就是要對稱！客戶竟然要我設計不規則肉圓型！」',
-      moveName: '【絕對對稱紅外線】',
-      moveDesc: '發射水平垂直八方向絕對對稱紅外線彈幕',
+      moveName: '【絕對對稱落磚陣】',
+      moveDesc: '紅圈預警後，磚塊從天而降、左右對稱砸下',
       robeColor: '#f1f5f9',
     },
     {
@@ -34,7 +34,7 @@
       name: '已讀三分鐘玻璃心',
       motive: '「我傳『在嗎？』給他，他已讀了整整三分鐘才回『怎麼了』！這個花心渣！」',
       moveName: '【連環訊息轟炸】',
-      moveDesc: '狂射發光「在嗎？」「？」訊息彈幕',
+      moveDesc: '追蹤手機＋「？」訊息泡泡連環轟炸',
       robeColor: '#eff6ff',
     },
     {
@@ -42,7 +42,7 @@
       name: '10cc 麥茶室友',
       motive: '「室友每次喝麥茶都故意留最後一口放回冰箱，只為了不想洗空瓶子！！！」',
       moveName: '【最後一口打滑池】',
-      moveDesc: '倒出 10cc 麥茶緩速地毯＋砸空瓶',
+      moveDesc: '蛇行空寶特瓶＋10cc 麥茶緩速地毯',
       robeColor: '#fef3c7',
     },
     {
@@ -50,7 +50,7 @@
       name: '被劇透的推理書蟲',
       motive: '「我剛翻到第 12 頁，他在旁邊瞄了一眼說：『喔這本兇手是管家啦！』」',
       moveName: '【劇透音波砲】',
-      moveDesc: '大喊兇手名字放出全場擴散音波環',
+      moveDesc: '擴散音波環＋拋物線砸厚重推理小說',
       robeColor: '#f5f3ff',
     },
     {
@@ -66,7 +66,7 @@
       name: '布丁封膜偏執狂',
       motive: '「他把布丁封膜撕成三角形留一半黏在杯緣，我看著那片塑膠整晚睡不著！！」',
       moveName: '【焦糖黏液封印】',
-      moveDesc: '狂甩焦糖黏液球＋地板減速陷阱',
+      moveDesc: '拋物線丟布丁，落地化成焦糖減速沼',
       robeColor: '#fef9c3',
     },
     {
@@ -74,7 +74,7 @@
       name: '最後一顆菠蘿麵包早鳥',
       motive: '「我排了四十分鐘！前面那個人買走最後三個菠蘿麵包還回頭對我笑！！」',
       moveName: '【菠蘿皮碎屑風暴】',
-      moveDesc: '灑出滿地菠蘿外皮碎屑彈幕雨',
+      moveDesc: '菠蘿麵包從天而降＋外皮碎屑散射',
       robeColor: '#ffedd5',
     },
     {
@@ -82,7 +82,7 @@
       name: '火鍋原則份子',
       motive: '「他竟然把香菜、三色豆跟芋頭都丟進火鍋！！」',
       moveName: '【禁果三寶熱湯砲】',
-      moveDesc: '狂噴香菜＋三色豆散彈＋滾燙芋泥減速池',
+      moveDesc: '拋丟香菜三色豆芋頭，落地化成芋泥減速池',
       robeColor: '#fef2f2',
     },
   ];
@@ -684,6 +684,11 @@
     btnGalleryTitle: document.getElementById('btn-gallery-title'),
     btnGalleryEnd: document.getElementById('btn-gallery-end'),
     btnGalleryClose: document.getElementById('btn-gallery-close'),
+    endTransition: document.getElementById('end-transition'),
+    endTransitionPortrait: document.getElementById('end-transition-portrait'),
+    endTransitionName: document.getElementById('end-transition-name'),
+    endTransitionLine: document.getElementById('end-transition-line'),
+    endTransitionSkip: document.getElementById('end-transition-skip'),
     btnStart: document.getElementById('btn-start'),
     btnRestart: document.getElementById('btn-restart'),
   };
@@ -731,6 +736,13 @@
     document.getElementById('btn-records-close').textContent = T('btnClose');
     UI.btnStart.textContent = T('btnStart');
     UI.btnRestart.textContent = T('btnRestart');
+    document.getElementById('share-label').textContent = T('shareLabel');
+    document.getElementById('btn-share-copy').textContent = T('shareCopy');
+    document.getElementById('pause-title').textContent = T('pauseTitle');
+    document.getElementById('pause-sub').textContent = T('pauseSub');
+    document.getElementById('btn-resume').textContent = T('btnResume');
+    document.getElementById('btn-pause-restart').textContent = T('btnPauseRestart');
+    document.getElementById('btn-pause-title').textContent = T('btnPauseTitle');
     UI.btnGalleryClose.textContent = T('btnClose');
     UI.btnIntroGo.textContent = T('btnIntroGo');
     document.querySelector('#hud .hud-label').textContent = T('hpLabel');
@@ -762,18 +774,49 @@
   }
   applyStaticI18n();
 
-  function showToast(text) {
+  function showToast(text, isHit = false) {
     const el = document.createElement('div');
-    el.className = 'toast';
+    el.className = isHit ? 'toast toast-hit' : 'toast';
     el.textContent = text;
     UI.toastArea.appendChild(el);
     setTimeout(() => el.remove(), 1450);
   }
 
+  let paused = false;
+  function setPaused(v) {
+    if (v && state.mode !== 'phase1' && state.mode !== 'phase2') return;
+    paused = v;
+    document.getElementById('pause-screen').classList.toggle('hidden', !paused);
+    document.getElementById('btn-pause').textContent = paused ? '▶' : '⏸';
+  }
+  function togglePause() { setPaused(!paused); }
+  document.getElementById('btn-pause').addEventListener('click', togglePause);
+  document.getElementById('btn-resume').addEventListener('click', () => setPaused(false));
+  document.getElementById('btn-pause-restart').addEventListener('click', () => { setPaused(false); startRunIntro(); });
+  document.getElementById('btn-pause-title').addEventListener('click', () => {
+    setPaused(false);
+    clearEntities();
+    state.mode = 'title';
+    UI.hud.classList.add('hidden');
+    UI.minimap.classList.add('hidden');
+    UI.skillBar.classList.add('hidden');
+    UI.fgTreeWaist.classList.add('hidden');
+    UI.dodgePrompt.classList.add('hidden');
+    hideFgDoll();
+    treeGroup.visible = true;
+    UI.titleScreen.classList.remove('hidden');
+  });
+
   const keys = {};
   window.addEventListener('keydown', (e) => {
     keys[e.code] = true;
-    if (state.mode === 'intro') {
+    if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (paused || state.mode === 'phase1' || state.mode === 'phase2') { togglePause(); return; }
+    }
+    if (paused) return;
+    if (state.mode === 'endtransition') {
+      finishEndTransition();
+    } else if (state.mode === 'intro') {
       if (e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault();
         beginPhase1FromIntro();
@@ -838,7 +881,7 @@
     if (boss) { scene.remove(boss.sprite); boss = null; }
     projectiles.forEach((p) => scene.remove(p.mesh));
     projectiles.length = 0;
-    hazards.forEach((h) => scene.remove(h.mesh));
+    hazards.forEach((h) => { scene.remove(h.mesh); if (h.ring) scene.remove(h.ring); });
     hazards.length = 0;
     clearTpRings();
     shakeWave.visible = false;
@@ -914,22 +957,24 @@
     cursers.push(p1Attacker);
   }
 
-  function triggerWaistSway(dir, strength = 1.85, duration = 0.54) {
+  function triggerWaistSway(dir, strength = 2.5, duration = 0.6) {
     state.leanTarget = dir === 'left' ? -strength : strength;
     state.leanTimer = duration;
     state.waistDir = dir === 'left' ? -1 : 1;
     UI.waistPop.textContent = T('waistPop');
-    UI.waistPop.classList.remove('hidden');
-    UI.waistPop.style.left = dir === 'left' ? '34%' : '66%';
+    UI.waistPop.classList.remove('hidden', 'pop-anim');
+    void UI.waistPop.offsetWidth;
+    UI.waistPop.classList.add('pop-anim');
+    UI.waistPop.style.left = dir === 'left' ? '30%' : '70%';
     clearTimeout(triggerWaistSway._t);
-    triggerWaistSway._t = setTimeout(() => UI.waistPop.classList.add('hidden'), 360);
+    triggerWaistSway._t = setTimeout(() => UI.waistPop.classList.add('hidden'), 580);
   }
 
   function triggerPhase1Dodge(dir) {
     if (!p1Attacker || state.leanTimer > 0.14) return;
 
     if (p1Attacker.stage === 'place_doll') {
-      triggerWaistSway(dir, 1.05, 0.28);
+      triggerWaistSway(dir, 1.5, 0.3);
       showToast(T('toastTooEarly'));
       return;
     }
@@ -939,7 +984,7 @@
       p1Attacker.resolved = true;
       p1Attacker.stage = 'recover';
       p1Attacker.timer = 0.65;
-      triggerWaistSway(dir, 1.5, 0.45);
+      triggerWaistSway(dir, 2.1, 0.5);
       UI.dodgePrompt.classList.add('hidden');
       hideFgDoll();
       takeDamage(T('toastBaitedFake'));
@@ -949,7 +994,7 @@
     // 真出招（含換邊後的真出招）判定！
     if (p1Attacker.stage === 'strike_window' && !p1Attacker.resolved) {
       const targetDir = p1Attacker.side === 'left' ? 'right' : 'left';
-      triggerWaistSway(dir, 1.95, 0.56);
+      triggerWaistSway(dir, 2.7, 0.62);
 
       if (dir === targetDir) {
         p1Attacker.resolved = true;
@@ -963,7 +1008,12 @@
         sfx.dodge();
         showToast(T('toastPerfectDodge'));
         if (state.dodges >= PHASE1_TARGET_DODGES) {
-          setTimeout(() => { if (state.mode === 'phase1') startTransitionToPhase2(); }, 380);
+          const tryTransition = () => {
+            if (state.mode !== 'phase1') return;
+            if (paused) { setTimeout(tryTransition, 300); return; }
+            startTransitionToPhase2();
+          };
+          setTimeout(tryTransition, 380);
         }
       } else {
         p1Attacker.resolved = true;
@@ -976,7 +1026,7 @@
       return;
     }
 
-    triggerWaistSway(dir, 1.35, 0.34);
+    triggerWaistSway(dir, 1.9, 0.4);
     sfx.dodge();
   }
 
@@ -986,8 +1036,8 @@
       state.leanTimer -= dt;
       if (state.leanTimer <= 0) state.leanTarget = 0;
     }
-    const stiffness = 140;
-    const damping = 13;
+    const stiffness = 195;
+    const damping = 8.5;
     if (!Number.isFinite(state.leanVel)) state.leanVel = 0;
     if (!Number.isFinite(state.leanX)) state.leanX = 0;
     const acc = (state.leanTarget - state.leanX) * stiffness - state.leanVel * damping;
@@ -996,23 +1046,31 @@
 
     // 扭腰弧線：側甩時身體微幅下沉＋大幅度 S 型扭轉
     const swayMag = Math.abs(state.leanX);
-    const hipDip = -Math.min(0.32, swayMag * 0.16);
+    const hipDip = -Math.min(0.45, swayMag * 0.2);
     const shakeX = (Math.random() - 0.5) * state.cameraShake;
     const shakeY = (Math.random() - 0.5) * state.cameraShake;
     camera.position.set(state.leanX + shakeX, 1.85 + hipDip + shakeY, 0.7);
     camera.lookAt(state.leanX * 0.15, 1.62 + hipDip * 0.5, 10);
     // 用 rotateZ 疊加 S 型扭腰傾角（才不會覆蓋 lookAt(+Z) 的 π 導致上下顛倒！）
-    camera.rotateZ(-state.leanX * 0.22);
+    camera.rotateZ(-state.leanX * 0.23);
 
     // 同步前景注連繩與樹枝的騷包扭動！
     if (UI.fgRopeBar) {
-      const shiftPct = -50 + state.leanX * 14;
-      const tiltDeg = state.leanX * 13;
-      const squishY = 1 + swayMag * 0.08;
-      UI.fgRopeBar.style.transform = `translateX(${shiftPct}%) rotate(${tiltDeg}deg) scaleY(${squishY})`;
+      const shiftPct = -50 + state.leanX * 19;
+      const tiltDeg = state.leanX * 15;
+      const squishY = 1 + swayMag * 0.14;
+      const stretchX = 1 + swayMag * 0.07;
+      UI.fgRopeBar.style.transform = `translateX(${shiftPct}%) rotate(${tiltDeg}deg) scale(${stretchX}, ${squishY})`;
       UI.fgRopeBar.querySelectorAll('.shide').forEach((el) => {
-        el.style.transform = `rotate(${-state.leanVel * 5}deg)`;
+        el.style.transform = `rotate(${-state.leanVel * 8}deg) translateY(${Math.abs(state.leanVel) * 1.6}px)`;
       });
+      // 樹枝跟著甩＋速度線殘影，扭腰一眼可見（不擋中央判讀區）
+      const branchL = document.querySelector('.branch-left');
+      const branchR = document.querySelector('.branch-right');
+      if (branchL) branchL.style.transform = `translate(${state.leanX * 46}px, ${swayMag * 14}px) rotate(${state.leanX * 16}deg)`;
+      if (branchR) branchR.style.transform = `translate(${state.leanX * 46}px, ${swayMag * 14}px) rotate(${state.leanX * 16}deg)`;
+      const lineOpacity = Math.min(0.9, Math.abs(state.leanVel) * 0.16);
+      document.querySelectorAll('.speed-lines').forEach((el) => { el.style.opacity = lineOpacity; });
     }
 
     if (!p1Attacker) { spawnPhase1Attacker(); return; }
@@ -1177,7 +1235,7 @@
     boss = {
       sprite: sp,
       action: 'chase',
-      timer: 1.4,
+      timer: 1.0,
       subTimer: 0,
       burstLeft: 0,
       lastAttack: '',
@@ -1216,12 +1274,29 @@
     mesh.rotation.x = -Math.PI / 2;
     mesh.position.set(x, 0.14, z);
     scene.add(mesh);
-    hazards.push({ kind: 'shockring', mesh, x, z, radius: 0.8, speed: 6.4, life: 2.0, hit: false });
+    hazards.push({ kind: 'shockring', mesh, x, z, radius: 0.8, speed: 7.4, life: 2.0, hit: false });
   }
 
-  function spawnProjectile({ kind, from, dir, speed, color = 0xe2e8f0, life = 3.5, radius = 0.25, bounce = false, boomerang = false }) {
+  const EMOJI_TEX_CACHE = {};
+  function emojiTexture(emoji) {
+    if (!EMOJI_TEX_CACHE[emoji]) {
+      EMOJI_TEX_CACHE[emoji] = makeCanvasTexture(128, 128, (ctx) => {
+        ctx.font = '96px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(emoji, 64, 70);
+      });
+    }
+    return EMOJI_TEX_CACHE[emoji];
+  }
+
+  // behavior: straight | arc（拋物線，落地可留緩速池）| homing（弱追蹤）| zigzag（蛇行）
+  function spawnProjectile({ kind, from, dir, speed, color = 0xe2e8f0, life = 3.5, radius = 0.25, bounce = false, boomerang = false, emoji = null, behavior = 'straight', vy = 0, puddleColor = null, scale = 1.05 }) {
     let mesh;
-    if (kind === 'candle') {
+    if (emoji) {
+      mesh = new THREE.Sprite(new THREE.SpriteMaterial({ map: emojiTexture(emoji), transparent: true }));
+      mesh.scale.set(scale, scale, 1);
+    } else if (kind === 'candle') {
       mesh = new THREE.Group();
       const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.65, 8), new THREE.MeshBasicMaterial({ color: 0xfffbeb }));
       const flame = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.42, 8), new THREE.MeshBasicMaterial({ color: 0xff6b00 }));
@@ -1229,7 +1304,7 @@
       mesh.add(wax, flame);
       mesh.rotation.x = Math.PI / 2;
     } else if (kind === 'hanger') {
-      mesh = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.08, 6, 3), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+      mesh = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.09, 6, 3), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
       mesh.rotation.x = Math.PI / 2;
     } else if (kind === 'orb') {
       mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 10, 10), new THREE.MeshBasicMaterial({ color }));
@@ -1240,15 +1315,42 @@
     }
     mesh.position.set(from.x, 1.35, from.z);
     scene.add(mesh);
-    projectiles.push({ kind, mesh, dir: dir.clone().normalize(), speed, life, maxLife: life, bounce, boomerang });
+    const d = dir.clone().normalize();
+    projectiles.push({
+      kind, mesh, dir: d, speed, life, maxLife: life, bounce, boomerang,
+      behavior, vy, puddleColor, age: 0,
+      perp: new THREE.Vector3(-d.z, 0, d.x),
+      spin: (Math.random() < 0.5 ? -1 : 1) * (2.5 + Math.random() * 2),
+    });
+  }
+
+  // 從天而降型招式（建築師落磚、菠蘿麵包雨）：先紅圈預警，再砸下
+  function spawnDrop(emoji, x, z, delay = 0.55) {
+    x = THREE.MathUtils.clamp(x, -ARENA_HALF + 1, ARENA_HALF - 1);
+    z = THREE.MathUtils.clamp(z, -ARENA_HALF + 1, ARENA_HALF - 1);
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(0.55, 1.05, 28),
+      new THREE.MeshBasicMaterial({ color: 0xff3b30, side: THREE.DoubleSide, transparent: true, opacity: 0.8 })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(x, 0.07, z);
+    scene.add(ring);
+    const mesh = new THREE.Sprite(new THREE.SpriteMaterial({ map: emojiTexture(emoji), transparent: true }));
+    mesh.scale.set(1.25, 1.25, 1);
+    mesh.position.set(x, 9.5, z);
+    mesh.visible = false;
+    scene.add(mesh);
+    hazards.push({ kind: 'drop', mesh, ring, x, z, y: 9.5, vy: 0, delay, life: 3.2 });
   }
 
   function spawnMouthNailFan(fromPos, targetPos, count = 5) {
-    const baseAngle = Math.atan2(targetPos.x - fromPos.x, targetPos.z - fromPos.z);
+    const vel = state.playerVel || { x: 0, z: 0 };
+    const lead = Math.min(0.7, Math.hypot(targetPos.x - fromPos.x, targetPos.z - fromPos.z) / 10) * 0.55;
+    const baseAngle = Math.atan2(targetPos.x + vel.x * lead - fromPos.x, targetPos.z + vel.z * lead - fromPos.z);
     const half = (count - 1) / 2;
     for (let i = 0; i < count; i++) {
       const ang = baseAngle + (i - half) * 0.2;
-      spawnProjectile({ kind: 'nail', from: fromPos, dir: new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), speed: 9.0, color: 0xe2e8f0 });
+      spawnProjectile({ kind: 'nail', from: fromPos, dir: new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), speed: 10.2, color: 0xe2e8f0 });
     }
     sfx.nailShot();
   }
@@ -1256,7 +1358,7 @@
   function spawnCandleMissile(fromPos, offsetAngle) {
     const toPlayer = new THREE.Vector3().subVectors(treeGroup.position, fromPos);
     const baseAng = Math.atan2(toPlayer.x, toPlayer.z) + offsetAngle;
-    spawnProjectile({ kind: 'candle', from: fromPos, dir: new THREE.Vector3(Math.sin(baseAng), 0, Math.cos(baseAng)), speed: 5.7, life: 4.5 });
+    spawnProjectile({ kind: 'candle', from: fromPos, dir: new THREE.Vector3(Math.sin(baseAng), 0, Math.cos(baseAng)), speed: 6.5, life: 4.5 });
     sfx.candleLaunch();
   }
 
@@ -1287,89 +1389,100 @@
   function fireSignatureBurst() {
     const id = currentEnemy.id;
     const from = boss.sprite.position;
-    const toPlayer = new THREE.Vector3().subVectors(treeGroup.position, from);
-    const baseAng = Math.atan2(toPlayer.x, toPlayer.z);
+    // 預判瞄準：朝玩家移動方向前方打，逼玩家變向
+    const vel = state.playerVel || { x: 0, z: 0 };
+    const distToPlayer = Math.hypot(treeGroup.position.x - from.x, treeGroup.position.z - from.z);
+    const lead = Math.min(0.85, distToPlayer / 9) * 0.62;
+    const aimX = treeGroup.position.x + vel.x * lead;
+    const aimZ = treeGroup.position.z + vel.z * lead;
+    const baseAng = Math.atan2(aimX - from.x, aimZ - from.z);
+    const dirAt = (off) => new THREE.Vector3(Math.sin(baseAng + off), 0, Math.cos(baseAng + off));
+    const px = treeGroup.position.x, pz = treeGroup.position.z;
 
     if (id === 'hanger') {
+      // 衣架迴力鏢：飛出去還會折返偷襲背後
       [-0.35, 0, 0.35].forEach((off) => {
-        const ang = baseAng + off;
-        spawnProjectile({ kind: 'hanger', from, dir: new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), speed: 8.5, life: 3.4, boomerang: true });
+        spawnProjectile({ kind: 'hanger', from, dir: dirAt(off), speed: 9.6, life: 3.4, boomerang: true });
       });
       sfx.candleLaunch();
     } else if (id === 'lemon') {
+      // 拋物線檸檬：落地爆開酸液緩速池
       for (let i = -2; i <= 2; i++) {
-        const ang = baseAng + i * 0.22;
-        spawnProjectile({ kind: 'orb', from, dir: new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), speed: 8.2, color: 0xfacc15, radius: 0.28 });
+        spawnProjectile({ kind: 'lemon', emoji: '🍋', from, dir: dirAt(i * 0.2), speed: 7.3, life: 3.2, behavior: 'arc', vy: 5.2, puddleColor: i === 0 ? 0xfacc15 : null });
       }
-      spawnPuddle(treeGroup.position.x + (Math.random() - 0.5) * 3, treeGroup.position.z + (Math.random() - 0.5) * 3, 0xfacc15, 2.2);
-      sfx.nailShot();
+      sfx.candleLaunch();
     } else if (id === 'architect') {
-      // 絕對對稱 8 方向紅外線鋼釘
-      for (let k = 0; k < 8; k++) {
-        const ang = (k * Math.PI) / 4;
-        spawnProjectile({ kind: 'nail', from, dir: new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), speed: 8.8, color: 0xef4444 });
-      }
-      sfx.nailShot();
+      // 絕對對稱落磚：以玩家為中心左右對稱砸下（紅圈預警）
+      [[0, 0], [-2.6, 0], [2.6, 0], [0, -2.6], [0, 2.6]].forEach(([ox, oz], i) => {
+        spawnDrop('🧱', px + ox, pz + oz, 0.45 + i * 0.06);
+      });
+      sfx.teleportOut();
     } else if (id === 'read_msg') {
-      [-0.25, 0, 0.25].forEach((off) => {
-        const ang = baseAng + off;
-        spawnProjectile({ kind: 'orb', from, dir: new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), speed: 9.6, color: 0x38bdf8, radius: 0.34 });
+      // 追蹤手機＋訊息泡泡：不回訊息就追到天涯海角
+      spawnProjectile({ kind: 'phone', emoji: '📱', from, dir: dirAt(0), speed: 7.6, life: 4.2, behavior: 'homing', scale: 1.15 });
+      [-0.4, 0.4].forEach((off) => {
+        spawnProjectile({ kind: 'bubble', emoji: '💬', from, dir: dirAt(off), speed: 10.6, life: 3.2 });
       });
       sfx.nailShot();
     } else if (id === 'tea_10cc') {
-      spawnPuddle(treeGroup.position.x, treeGroup.position.z, 0xb45309, 2.5);
-      spawnProjectile({ kind: 'orb', from, dir: new THREE.Vector3(Math.sin(baseAng), 0, Math.cos(baseAng)), speed: 9.0, color: 0xd97706, radius: 0.36 });
+      // 蛇行空寶特瓶＋麥茶緩速地毯
+      spawnPuddle(px, pz, 0xb45309, 2.5);
+      spawnProjectile({ kind: 'bottle', emoji: '🍾', from, dir: dirAt(0), speed: 9.6, life: 3.6, behavior: 'zigzag', scale: 1.15 });
+      spawnProjectile({ kind: 'bottle', emoji: '🧴', from, dir: dirAt(0.3), speed: 9.0, life: 3.6, behavior: 'zigzag' });
       sfx.candleLaunch();
     } else if (id === 'spoiler') {
+      // 劇透音波環＋厚重推理小說拋物線砸人
       spawnShockRing(from.x, from.z, 0xc084fc);
+      spawnProjectile({ kind: 'book', emoji: '📖', from, dir: dirAt(0), speed: 7.5, life: 3.2, behavior: 'arc', vy: 5.6, scale: 1.3 });
       showToast(T('toastSpoilerShout'));
       sfx.teleportSlam();
     } else if (id === 'boba') {
-      // 彈性珍珠撞牆反彈！
+      // 彈性珍珠撞牆/燈籠反彈
       [-0.3, 0, 0.3].forEach((off) => {
-        const ang = baseAng + off;
-        spawnProjectile({ kind: 'orb', from, dir: new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), speed: 8.6, color: 0x1e1b4b, radius: 0.32, bounce: true, life: 5.0 });
+        spawnProjectile({ kind: 'pearl', emoji: '🟤', from, dir: dirAt(off), speed: 9.7, life: 5.0, bounce: true, scale: 0.85 });
       });
       sfx.nailShot();
     } else if (id === 'pudding') {
-      spawnPuddle(treeGroup.position.x + (Math.random() - 0.5) * 2, treeGroup.position.z + (Math.random() - 0.5) * 2, 0x92400e, 2.3);
-      [-0.2, 0.2].forEach((off) => {
-        const ang = baseAng + off;
-        spawnProjectile({ kind: 'orb', from, dir: new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), speed: 7.8, color: 0xfde047, radius: 0.34 });
+      // 拋物線布丁：落地化成焦糖減速沼
+      [-0.25, 0, 0.25].forEach((off, i) => {
+        spawnProjectile({ kind: 'pudding', emoji: '🍮', from, dir: dirAt(off), speed: 7.5, life: 3.2, behavior: 'arc', vy: 5.4, puddleColor: i === 1 ? 0x92400e : null, scale: 1.15 });
       });
       sfx.candleLaunch();
     } else if (id === 'pineapple_bun') {
-      for (let i = -3; i <= 3; i++) {
-        const ang = baseAng + i * 0.16;
-        spawnProjectile({ kind: 'orb', from, dir: new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), speed: 8.4, color: 0xf59e0b, radius: 0.22 });
+      // 菠蘿麵包雨（落點預警）＋外皮碎屑散射
+      for (let i = 0; i < 5; i++) {
+        spawnDrop('🍞', px + (Math.random() - 0.5) * 6.5, pz + (Math.random() - 0.5) * 6.5, 0.42 + i * 0.08);
+      }
+      for (let i = -2; i <= 2; i++) {
+        spawnProjectile({ kind: 'crumb', emoji: '✨', from, dir: dirAt(i * 0.18), speed: 9.5, life: 3.0, scale: 0.7 });
       }
       sfx.nailShot();
     } else if (id === 'hotpot') {
-      // 香菜(綠) + 三色豆(黃/紅/綠) + 芋頭(紫) + 芋泥池！
-      const colors = [0x22c55e, 0xfacc15, 0xef4444, 0xa855f7, 0x22c55e];
-      colors.forEach((col, i) => {
-        const ang = baseAng + (i - 2) * 0.2;
-        spawnProjectile({ kind: 'orb', from, dir: new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), speed: 8.3, color: col, radius: 0.3 });
+      // 拋丟火鍋禁果三寶：落地化成芋泥減速池
+      const foods = ['🌿', '🫛', '🥔', '🌽', '🥕'];
+      foods.forEach((food, i) => {
+        spawnProjectile({ kind: 'food', emoji: food, from, dir: dirAt((i - 2) * 0.2), speed: 7.5, life: 3.2, behavior: 'arc', vy: 5.4, puddleColor: i === 2 ? 0xa855f7 : null });
       });
-      spawnPuddle(treeGroup.position.x + (Math.random() - 0.5) * 3, treeGroup.position.z + (Math.random() - 0.5) * 3, 0xa855f7, 2.2);
       sfx.candleLaunch();
     } else if (id === 'shadow_culprit') {
-      // 360° 螺旋加特林
+      // 360° 螺旋加特林（隱藏大魔王強化版）
       boss.spinAngle += 0.55;
       for (let k = 0; k < 4; k++) {
         const ang = boss.spinAngle + (k * Math.PI) / 2;
-        spawnProjectile({ kind: 'nail', from, dir: new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), speed: 8.8, color: 0xef4444 });
+        spawnProjectile({ kind: 'nail', from, dir: new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), speed: 9.8, color: 0xef4444 });
       }
       sfx.nailShot();
     }
   }
 
   function pickNextBossAttack() {
-    const pool = ['signature', 'spit_nails', 'candle_missiles', 'teleport_hide'].filter((m) => m !== boss.lastAttack);
-    // 優先多出角色專屬招牌招
-    const chosen = Math.random() < 0.42 && boss.lastAttack !== 'signature'
-      ? 'signature'
-      : pool[Math.floor(Math.random() * pool.length)];
+    // 專屬招牌招是主體（約 65%），蠟燭/五寸釘/瞬移只偶爾穿插
+    const weights = [['signature', 0.65], ['spit_nails', 0.13], ['candle_missiles', 0.12], ['teleport_hide', 0.10]]
+      .filter(([m]) => m !== boss.lastAttack);
+    const totalW = weights.reduce((sum, [, w]) => sum + w, 0);
+    let roll = Math.random() * totalW;
+    let chosen = weights[weights.length - 1][0];
+    for (const [m, w] of weights) { roll -= w; if (roll <= 0) { chosen = m; break; } }
     boss.lastAttack = chosen;
     state.bossAttacksSurvived++;
 
@@ -1479,6 +1592,25 @@
           takeDamage(T('toastTripwire'));
           h.life = 0;
         }
+      } else if (h.kind === 'drop') {
+        if (h.delay > 0) {
+          h.delay -= dt;
+          const pulse = 1 + Math.sin(performance.now() * 0.03) * 0.15;
+          h.ring.scale.set(pulse, pulse, 1);
+          if (h.delay <= 0) h.mesh.visible = true;
+        } else {
+          h.vy += 26 * dt;
+          h.y -= h.vy * dt;
+          h.mesh.position.y = h.y;
+          h.mesh.material.rotation += dt * 3;
+          if (h.y <= 0.45) {
+            if (Math.hypot(treeGroup.position.x - h.x, treeGroup.position.z - h.z) < 1.25) {
+              takeDamage(T('toastProjHit', currentEnemy.name));
+            }
+            scene.remove(h.ring);
+            h.life = 0;
+          }
+        }
       } else if (h.kind === 'shockring') {
         h.radius += h.speed * dt;
         h.mesh.scale.set(h.radius, h.radius, 1);
@@ -1518,12 +1650,14 @@
         }
       });
 
+      state.playerVel = { x: mx * speed, z: mz * speed };
       treeGroup.rotation.y = Math.atan2(mx, mz);
       const runCycle = performance.now() * 0.022;
       legL.rotation.x = Math.sin(runCycle) * 0.85;
       legR.rotation.x = -Math.sin(runCycle) * 0.85;
       treeGroup.position.y = Math.abs(Math.sin(runCycle)) * 0.22;
     } else {
+      state.playerVel = { x: 0, z: 0 };
       legL.rotation.x *= 0.8; legR.rotation.x *= 0.8; treeGroup.position.y *= 0.8;
     }
 
@@ -1546,7 +1680,7 @@
 
       if (boss.action === 'chase') {
         boss.sprite.material.map = ENEMY_TEX.idle;
-        const chaseSpd = currentEnemy.isHiddenBoss ? 6.2 : 5.2;
+        const chaseSpd = currentEnemy.isHiddenBoss ? 6.7 : 5.9;
         if (dist > 0.1) {
           boss.sprite.position.x += (dx / dist) * chaseSpd * dt;
           boss.sprite.position.z += (dz / dist) * chaseSpd * dt;
@@ -1564,27 +1698,27 @@
         if (boss.burstLeft > 0 && boss.subTimer <= 0) {
           fireSignatureBurst();
           boss.burstLeft--;
-          boss.subTimer = currentEnemy.isHiddenBoss ? 0.22 : 0.55;
+          boss.subTimer = currentEnemy.isHiddenBoss ? 0.2 : 0.42;
         }
-        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 1.7; }
+        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 1.15; }
       } else if (boss.action === 'spit_nails') {
         boss.sprite.position.y = 1.55 + Math.sin(performance.now() * 0.05) * 0.1;
         boss.subTimer -= dt;
         if (boss.burstLeft > 0 && boss.subTimer <= 0) {
-          spawnMouthNailFan(boss.sprite.position, treeGroup.position, currentEnemy.isHiddenBoss ? 7 : 5);
+          spawnMouthNailFan(boss.sprite.position, treeGroup.position, currentEnemy.isHiddenBoss ? 9 : 7);
           boss.burstLeft--;
-          boss.subTimer = 0.5;
+          boss.subTimer = 0.42;
         }
-        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 1.7; }
+        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 1.15; }
       } else if (boss.action === 'candle_missiles') {
         boss.sprite.position.y = 1.65 + Math.sin(performance.now() * 0.07) * 0.22;
         boss.subTimer -= dt;
         if (boss.burstLeft > 0 && boss.subTimer <= 0) {
           spawnCandleMissile(boss.sprite.position, (boss.burstLeft - 2) * 0.55);
           boss.burstLeft--;
-          boss.subTimer = currentEnemy.isHiddenBoss ? 0.25 : 0.34;
+          boss.subTimer = currentEnemy.isHiddenBoss ? 0.22 : 0.28;
         }
-        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 1.9; }
+        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 1.3; }
       } else if (boss.action === 'teleport_hide') {
         if (boss.timer > 0.45) {
           boss.tpTarget.lerp(new THREE.Vector3(treeGroup.position.x, 0, treeGroup.position.z), Math.min(1, dt * 6));
@@ -1609,7 +1743,7 @@
           boss.timer = 0.72;
         }
       } else if (boss.action === 'teleport_slam' || boss.action === 'stunned') {
-        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 1.5; }
+        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 1.1; }
       }
     }
 
@@ -1618,10 +1752,11 @@
       const p = projectiles[i];
       p.life -= dt;
 
-      if (p.kind === 'candle') {
+      p.age += dt;
+      if (p.kind === 'candle' || p.behavior === 'homing') {
         const desired = new THREE.Vector3(treeGroup.position.x - p.mesh.position.x, 0, treeGroup.position.z - p.mesh.position.z).normalize();
-        p.dir.lerp(desired, Math.min(1, dt * 2.1)).normalize();
-        p.mesh.rotation.z = -Math.atan2(p.dir.x, p.dir.z);
+        p.dir.lerp(desired, Math.min(1, dt * (p.kind === 'candle' ? 2.4 : 1.8))).normalize();
+        if (p.kind === 'candle') p.mesh.rotation.z = -Math.atan2(p.dir.x, p.dir.z);
       } else if (p.boomerang) {
         p.mesh.rotation.z += dt * 14;
         if (p.life < p.maxLife * 0.5 && boss) {
@@ -1631,6 +1766,22 @@
       }
 
       p.mesh.position.addScaledVector(p.dir, p.speed * dt);
+      if (p.behavior === 'zigzag') {
+        p.mesh.position.addScaledVector(p.perp, Math.sin(p.age * 9) * 3.4 * dt);
+      }
+      if (p.behavior === 'arc') {
+        p.vy -= 11 * dt;
+        p.mesh.position.y += p.vy * dt;
+        if (p.mesh.position.y <= 0.4) {
+          if (p.puddleColor !== null && p.puddleColor !== undefined) {
+            spawnPuddle(p.mesh.position.x, p.mesh.position.z, p.puddleColor, 2.0, 5.0);
+          }
+          scene.remove(p.mesh);
+          projectiles.splice(i, 1);
+          continue;
+        }
+      }
+      if (p.mesh.isSprite) p.mesh.material.rotation += p.spin * dt;
 
       if (p.bounce) {
         if (Math.abs(p.mesh.position.x) > ARENA_HALF - 0.5) p.dir.x *= -1;
@@ -1648,7 +1799,7 @@
       }
       if (hitOb) { scene.remove(p.mesh); projectiles.splice(i, 1); continue; }
 
-      if (Math.hypot(p.mesh.position.x - treeGroup.position.x, p.mesh.position.z - treeGroup.position.z) < 1.05) {
+      if (p.mesh.position.y < 2.6 && Math.hypot(p.mesh.position.x - treeGroup.position.x, p.mesh.position.z - treeGroup.position.z) < 1.05) {
         takeDamage(T('toastProjHit', currentEnemy.name));
         scene.remove(p.mesh);
         projectiles.splice(i, 1);
@@ -1659,13 +1810,25 @@
   }
 
   function takeDamage(msg) {
-    if (state.invuln > 0) return;
+    if (state.invuln > 0 || paused) return;
     state.hp--;
     state.invuln = 1.1;
-    state.cameraShake = 0.55;
+    state.cameraShake = 0.9;
     sfx.hit();
     stickDollOnTree();
-    showToast(msg);
+    showToast(`💥 ${msg}`, true);
+    // 紅閃＋HP 跳動，讓玩家不可能沒發現被打中
+    const flash = document.getElementById('hit-flash');
+    flash.classList.remove('hidden');
+    flash.style.animation = 'none';
+    void flash.offsetWidth;
+    flash.style.animation = '';
+    clearTimeout(takeDamage._flashT);
+    takeDamage._flashT = setTimeout(() => flash.classList.add('hidden'), 460);
+    UI.hp.classList.remove('hp-pop');
+    void UI.hp.offsetWidth;
+    UI.hp.classList.add('hp-pop');
+    updateHUD();
     if (state.hp <= 0) endGame(false);
   }
 
@@ -1687,6 +1850,7 @@
   }
 
   function startRunIntro() {
+    setPaused(false);
     sfx.init();
     clearEntities();
 
@@ -1907,14 +2071,49 @@
     ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
 
+  let endTransitionTimer = null;
+  let pendingEnd = null;
+
+  // 結算前先轉場：敗北是敵人得意台詞「嘿嘿嘿，終於抓到了」，勝利是神木「天亮了」
   function endGame(won) {
+    if (state.mode === 'end' || state.mode === 'endtransition') return;
+    setPaused(false);
     const diedInPhase = state.mode;
-    state.mode = 'end';
+    state.mode = 'endtransition';
+    pendingEnd = { won, diedInPhase };
     UI.hud.classList.add('hidden');
     UI.minimap.classList.add('hidden');
     UI.fgTreeWaist.classList.add('hidden');
     UI.dodgePrompt.classList.add('hidden');
+    UI.skillBar.classList.add('hidden');
+    UI.bossCallout.classList.add('hidden');
     hideFgDoll();
+
+    UI.endTransition.classList.toggle('win', won);
+    UI.endTransitionPortrait.style.display = won ? 'none' : '';
+    if (!won) UI.endTransitionPortrait.src = `assets/enemies/${currentEnemy.id}.png`;
+    UI.endTransitionName.textContent = won ? T('winTransitionName') : currentEnemy.name;
+    UI.endTransitionLine.textContent = won ? T('winTransitionLine') : T(`defeat_${currentEnemy.id}`);
+    UI.endTransitionSkip.textContent = T('transitionSkip');
+    UI.endTransition.classList.remove('hidden');
+    if (!won) { sfx.teleportSlam(); setTimeout(() => sfx.fakeSqueak(), 350); }
+
+    clearTimeout(endTransitionTimer);
+    endTransitionTimer = setTimeout(finishEndTransition, won ? 1900 : 2300);
+  }
+
+  function finishEndTransition() {
+    if (!pendingEnd) return;
+    clearTimeout(endTransitionTimer);
+    const { won, diedInPhase } = pendingEnd;
+    pendingEnd = null;
+    UI.endTransition.classList.add('hidden');
+    showEndScreen(won, diedInPhase);
+  }
+  UI.endTransition.addEventListener('click', finishEndTransition);
+
+  function showEndScreen(won, diedInPhase) {
+    state.mode = 'end';
     UI.endScreen.classList.remove('hidden');
 
     let endingObj;
@@ -1955,6 +2154,7 @@
     refreshGalleryCounts();
     window.UshiEndings.drawEndingCard(UI.endingCanvas, endingObj);
 
+    lastEndingTitle = endingObj.title;
     UI.endBadge.textContent = endingObj.badge;
     UI.endTitle.textContent = endingObj.title;
     UI.endDesc.textContent = won && perfect && !currentEnemy.isHiddenBoss
@@ -1967,6 +2167,51 @@
       <div class="stat-card"><div class="stat-val">${noDamageStreak} / 3</div><div class="stat-lbl">${T('statStreak')}</div></div>
     `;
   }
+
+  // 社群分享（結局卡）
+  const GAME_URL = 'https://twtzuyuchen.github.io/ushi-no-koku-tree/';
+  let lastEndingTitle = '';
+  function shareUrls() {
+    const text = T('shareText', lastEndingTitle);
+    const encText = encodeURIComponent(text);
+    const encUrl = encodeURIComponent(GAME_URL);
+    return {
+      text,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${encUrl}&quote=${encText}`,
+      threads: `https://www.threads.net/intent/post?text=${encodeURIComponent(`${text} ${GAME_URL}`)}`,
+      x: `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`,
+    };
+  }
+  async function copyShareText(feedbackKey) {
+    const { text } = shareUrls();
+    const feedback = document.getElementById('share-feedback');
+    try {
+      await navigator.clipboard.writeText(`${text} ${GAME_URL}`);
+      feedback.textContent = T(feedbackKey);
+    } catch (e) {
+      feedback.textContent = `${text} ${GAME_URL}`;
+    }
+    setTimeout(() => { feedback.textContent = ''; }, 4000);
+  }
+  document.querySelectorAll('.share-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const kind = btn.dataset.share;
+      const urls = shareUrls();
+      if (kind === 'facebook' || kind === 'threads' || kind === 'x') {
+        window.open(urls[kind], '_blank', 'noopener,width=640,height=560');
+      } else if (kind === 'instagram') {
+        // IG 沒有網頁分享連結：手機走系統分享選單，桌機複製文字貼上
+        if (navigator.share) {
+          try { await navigator.share({ title: T('gameTitle'), text: urls.text, url: GAME_URL }); }
+          catch (e) { /* 使用者取消分享 */ }
+        } else {
+          copyShareText('shareIgCopied');
+        }
+      } else if (kind === 'copy') {
+        copyShareText('shareCopied');
+      }
+    });
+  });
 
   UI.btnStart.addEventListener('click', startRunIntro);
   UI.btnRestart.addEventListener('click', startRunIntro);
@@ -1991,10 +2236,24 @@
     }
   }
 
+  if (new URLSearchParams(window.location.search).get('debug') === '1') {
+    window.__ushiDebug = {
+      getState: () => state,
+      getEnemy: () => currentEnemy,
+      startRunIntro, beginPhase1FromIntro, endGame, takeDamage,
+      forcePhase2: () => { beginPhase1FromIntro(); state.dodges = PHASE1_TARGET_DODGES; startTransitionToPhase2(); },
+      signature: () => { if (boss) triggerSignatureAttack(); },
+      projectiles: () => projectiles.map((p) => p.kind),
+      hazards: () => hazards.map((h) => h.kind),
+      setHp: (v) => { state.hp = v; state.invuln = 0; },
+      shareUrls, togglePause, isPaused: () => paused,
+    };
+  }
+
   let lastTime = performance.now();
   function animate(now) {
     requestAnimationFrame(animate);
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    const dt = paused ? 0 : Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
 
     if (state.invuln > 0) state.invuln -= dt;
@@ -2014,6 +2273,8 @@
     } else if (state.mode === 'phase2') {
       updatePhase2(dt);
       updateHUD();
+      // 無敵時間神木閃爍提示
+      treeGroup.visible = state.invuln <= 0 || Math.floor(now / 90) % 2 === 0;
     }
 
     renderer.render(scene, camera);

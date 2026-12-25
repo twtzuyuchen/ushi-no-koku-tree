@@ -10,6 +10,8 @@
   <div id="game-wrapper">
     <div id="canvas-container"></div>
 
+    <div id="hit-flash" class="hidden"></div>
+
     <!-- HUD -->
     <div id="hud" class="hidden">
       <div class="hud-top">
@@ -25,6 +27,8 @@
           <div id="enemy-name-hud" class="hud-sub"></div>
         </div>
 
+        <button id="btn-pause" title="Pause (Esc / P)">⏸</button>
+
         <div class="hud-box right-box">
           <div class="hud-label" id="meter-label">忍耐極限（拔根量表）</div>
           <div class="bar-bg">
@@ -36,6 +40,8 @@
 
       <!-- Phase 1 Foreground Tree Waist / Shimenawa Rope (第一人稱扭腰前景) -->
       <div id="fg-tree-waist" class="hidden">
+        <div class="speed-lines lines-left"></div>
+        <div class="speed-lines lines-right"></div>
         <div class="fg-branch branch-left"></div>
         <div class="fg-branch branch-right"></div>
         <div class="fg-rope-bar">
@@ -70,6 +76,19 @@
           <span class="key-cap">SPACE</span> 搖晃樹冠（掃飛鋼釘＆吹熄蠟燭飛彈） <span id="shake-cd">就緒</span>
         </div>
         <div class="tip-pill">🔥 1v1 宿命對決：閃過所有白爛招式撐到 03:00 天亮！</div>
+      </div>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pause-screen" class="overlay hidden">
+      <div class="title-card pause-card">
+        <h1 id="pause-title">暫停中</h1>
+        <p class="subtitle" id="pause-sub">神木先喘口氣……</p>
+        <div class="pause-btns">
+          <button id="btn-resume" class="primary-btn">繼續遊戲</button>
+          <button id="btn-pause-restart" class="secondary-btn">重開一晚</button>
+          <button id="btn-pause-title" class="secondary-btn">回主選單</button>
+        </div>
       </div>
     </div>
 
@@ -113,6 +132,14 @@
       </div>
     </div>
 
+    <!-- End Transition (被抓到/天亮轉場，先於結局卡) -->
+    <div id="end-transition" class="hidden">
+      <img id="end-transition-portrait" alt="" />
+      <div id="end-transition-name"></div>
+      <div id="end-transition-line"></div>
+      <div id="end-transition-skip"></div>
+    </div>
+
     <!-- End Overlay (含專屬搞笑圖卡) -->
     <div id="end-screen" class="overlay hidden">
       <div class="title-card end-card">
@@ -125,6 +152,15 @@
           <button id="btn-restart" class="primary-btn">再來一晚</button>
           <button id="btn-gallery-end" class="secondary-btn">結局圖鑑 (<span id="gallery-count-end">0</span>/35)</button>
         </div>
+        <div class="share-row">
+          <span id="share-label">分享結局：</span>
+          <button class="share-btn" data-share="facebook">Facebook</button>
+          <button class="share-btn" data-share="threads">Threads</button>
+          <button class="share-btn" data-share="x">X</button>
+          <button class="share-btn" data-share="instagram">Instagram</button>
+          <button class="share-btn" data-share="copy" id="btn-share-copy">複製連結</button>
+        </div>
+        <div id="share-feedback" class="share-feedback"></div>
       </div>
     </div>
 
