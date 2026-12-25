@@ -7,6 +7,7 @@
   const ENEMY_ROSTER = [
     {
       id: 'hanger',
+      gender: 'female',
       name: '丟衣架復仇者',
       motive: '「我只是沒把衣架收好，他竟然對我翻白眼！！」',
       moveName: '【衣架迴力鏢】＋【分身包夾】',
@@ -15,6 +16,7 @@
     },
     {
       id: 'lemon',
+      gender: 'male',
       name: '唐揚雞原教旨主義者',
       motive: '「他連問都沒問，就把檸檬汁擠在整盤唐揚雞上…我明明想先吃原味的！！」',
       moveName: '【暴走檸檬酸液】＋【延遲檸檬炸彈】',
@@ -23,6 +25,7 @@
     },
     {
       id: 'architect',
+      gender: 'male',
       name: '對稱強迫症建築師',
       motive: '「建築就是要對稱！客戶竟然要我設計不規則肉圓型！」',
       moveName: '【絕對對稱落磚陣】＋【召喚圖紙小弟】',
@@ -31,6 +34,7 @@
     },
     {
       id: 'read_msg',
+      gender: 'male',
       name: '已讀三分鐘玻璃心',
       motive: '「我傳『在嗎？』給他，他已讀了整整三分鐘才回『怎麼了』！這個花心渣！」',
       moveName: '【連環訊息轟炸】＋【分身包夾】',
@@ -39,6 +43,7 @@
     },
     {
       id: 'tea_10cc',
+      gender: 'male',
       name: '10cc 麥茶室友',
       motive: '「室友每次喝麥茶都故意留最後一口放回冰箱，只為了不想洗空瓶子！！！」',
       moveName: '【最後一口打滑池】＋【旋轉寶特瓶彈幕】',
@@ -47,6 +52,7 @@
     },
     {
       id: 'spoiler',
+      gender: 'male',
       name: '被劇透的推理書蟲',
       motive: '「我剛翻到第 12 頁，他在旁邊瞄了一眼說：『喔這本兇手是管家啦！』」',
       moveName: '【劇透音波砲】＋【召喚書本小弟】',
@@ -55,6 +61,7 @@
     },
     {
       id: 'boba',
+      gender: 'female',
       name: '最後一顆珍珠怨靈',
       motive: '「我吸了十五分鐘，最後一顆珍珠一直卡在杯底吸不上來，店員一定對我下咒了！」',
       moveName: '【吸管珍珠機關槍】＋【旋轉珍珠彈幕】',
@@ -63,6 +70,7 @@
     },
     {
       id: 'pudding',
+      gender: 'female',
       name: '布丁封膜偏執狂',
       motive: '「他把布丁封膜撕成三角形留一半黏在杯緣，我看著那片塑膠整晚睡不著！！」',
       moveName: '【焦糖黏液封印】＋【延遲布丁炸彈】',
@@ -71,6 +79,7 @@
     },
     {
       id: 'pineapple_bun',
+      gender: 'male',
       name: '最後一顆菠蘿麵包早鳥',
       motive: '「我排了四十分鐘！前面那個人買走最後三個菠蘿麵包還回頭對我笑！！」',
       moveName: '【菠蘿皮碎屑風暴】＋【旋轉菠蘿彈幕】',
@@ -79,6 +88,7 @@
     },
     {
       id: 'hotpot',
+      gender: 'male',
       name: '火鍋原則份子',
       motive: '「他竟然把香菜、三色豆跟芋頭都丟進火鍋！！」',
       moveName: '【禁果三寶熱湯砲】＋【延遲火鍋炸彈】',
@@ -89,6 +99,7 @@
 
   const HIDDEN_BOSS = {
     id: 'shadow_culprit',
+    gender: 'male',
     isHiddenBoss: true,
     name: '【隱藏大魔王】犯人黑影',
     motive: '「我其實沒有仇人……只是上次抽籤抽到『小吉』不是『大吉』，氣到決定釘爆這棵神木！結果你長腳跑了？很沒面子欸！」',
@@ -637,7 +648,7 @@
   }
 
   // =========================================================
-  // 6. UI 與無傷連勝紀錄（連勝 3 次觸發隱藏大魔王）
+  // 6. UI 與無傷連勝紀錄（連勝 5 場且含 1 次無傷觸發隱藏大魔王）
   // =========================================================
   const UI = {
     hud: document.getElementById('hud'),
@@ -693,14 +704,25 @@
     btnRestart: document.getElementById('btn-restart'),
   };
 
-  let noDamageStreak = Number(localStorage.getItem('ushi_nodmg_streak') || '0');
+  // 連勝追蹤：連續 5 勝且其中至少 1 次無傷 → 暗示轉場 → 下一場隱藏大魔王
+  const WIN_STREAK_KEY = 'ushi_win_streak_v1';
+  let winStreak = loadWinStreak();
   let lastEnemyId = '';
 
-  function saveStreak(val) {
-    noDamageStreak = val;
-    localStorage.setItem('ushi_nodmg_streak', String(val));
+  function loadWinStreak() {
+    try {
+      const s = JSON.parse(localStorage.getItem(WIN_STREAK_KEY) || 'null');
+      if (s) return { wins: +s.wins || 0, perfects: +s.perfects || 0, bossPending: !!s.bossPending };
+    } catch (e) { /* 舊存檔相容往下走 */ }
+    // 舊版 ushi_nodmg_streak 是無傷連勝，換算成連勝＋無傷次數帶入
+    const old = Number(localStorage.getItem('ushi_nodmg_streak') || '0');
+    return { wins: old, perfects: old, bossPending: false };
+  }
+  function saveWinStreak() {
+    localStorage.setItem(WIN_STREAK_KEY, JSON.stringify(winStreak));
+    localStorage.setItem('ushi_nodmg_streak', String(winStreak.wins));
     const st = loadStats();
-    if (val > st.bestStreak) { st.bestStreak = val; saveStats(st); }
+    if (winStreak.wins > st.bestStreak) { st.bestStreak = winStreak.wins; saveStats(st); }
     refreshStreakUI();
   }
 
@@ -766,10 +788,10 @@
   });
 
   function refreshStreakUI() {
-    if (noDamageStreak >= 3) {
+    if (winStreak.bossPending) {
       UI.streakHud.textContent = T('streakBossHud');
     } else {
-      UI.streakHud.textContent = T('streakNormal', noDamageStreak);
+      UI.streakHud.textContent = T('streakNormal', winStreak.wins, winStreak.perfects);
     }
   }
   applyStaticI18n();
@@ -2060,7 +2082,7 @@
   let introAutoTimer = null;
 
   function pickEnemyForRun() {
-    const raw = noDamageStreak >= 3
+    const raw = winStreak.bossPending
       ? HIDDEN_BOSS
       : (() => {
           const pool = ENEMY_ROSTER.filter((e) => e.id !== lastEnemyId);
@@ -2111,7 +2133,7 @@
       sfx.bossAlarm();
     } else {
       UI.introCard.classList.remove('boss-intro');
-      UI.introBadge.textContent = T('introBadgeNormal', noDamageStreak);
+      UI.introBadge.textContent = T('introBadgeNormal', winStreak.wins, winStreak.perfects);
     }
 
     UI.titleScreen.classList.add('hidden');
@@ -2186,8 +2208,8 @@
       if (unlocked.has(e.id)) {
         card.className = 'gallery-item';
         const c = document.createElement('canvas');
-        c.width = 230;
-        c.height = 110;
+        c.width = 460;
+        c.height = 215;
         window.UshiEndings.drawEndingCard(c, e);
         card.appendChild(c);
         const t = document.createElement('div');
@@ -2198,15 +2220,37 @@
         sub.textContent = e.badge || e.enemyName;
         card.appendChild(t);
         card.appendChild(sub);
+        card.title = T('galleryTapHint');
+        card.addEventListener('click', () => openGalleryDetail(e));
       } else {
         card.className = 'gallery-item locked';
         card.innerHTML = `<div class="gallery-item-title">🔒 ${e.code}</div><div class="gallery-item-sub">${e.badge || T('lockedLabel')}</div>`;
+        card.addEventListener('click', () => showToast(T('galleryLockedHint')));
       }
       UI.galleryGrid.appendChild(card);
     });
 
     UI.galleryScreen.classList.remove('hidden');
   }
+
+  function openGalleryDetail(e) {
+    document.getElementById('gallery-detail-badge').textContent = `${e.code}｜${e.badge || e.enemyName}`;
+    document.getElementById('gallery-detail-title').textContent = e.title;
+    document.getElementById('gallery-detail-desc').textContent = e.desc;
+    document.getElementById('btn-gallery-detail-close').textContent = T('btnClose');
+    window.UshiEndings.drawEndingCard(document.getElementById('gallery-detail-canvas'), e);
+    document.getElementById('gallery-detail-screen').classList.remove('hidden');
+  }
+  function closeGalleryDetail() {
+    document.getElementById('gallery-detail-screen').classList.add('hidden');
+  }
+  document.getElementById('btn-gallery-detail-close').addEventListener('click', closeGalleryDetail);
+  document.getElementById('gallery-detail-screen').addEventListener('click', (ev) => {
+    if (ev.target.id === 'gallery-detail-screen') closeGalleryDetail();
+  });
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') closeGalleryDetail();
+  });
 
   UI.btnGalleryTitle.addEventListener('click', openGallery);
   UI.btnGalleryEnd.addEventListener('click', openGallery);
@@ -2228,7 +2272,7 @@
       [T('recLosses'), st.losses],
       [T('recWinRate'), winRate],
       [T('recPerfects'), st.perfects],
-      [T('recStreakNow'), `${noDamageStreak} / 3`],
+      [T('recStreakNow'), winStreak.bossPending ? T('recBossPending') : T('streakShort', winStreak.wins, winStreak.perfects)],
       [T('recStreakBest'), st.bestStreak],
       [T('recBossWins'), st.bossWins],
       [T('recEndings'), `${endingsCount} / ${endingsTotal}`],
@@ -2296,7 +2340,7 @@
   let endTransitionTimer = null;
   let pendingEnd = null;
 
-  // 結算前先轉場：敗北是敵人得意台詞「嘿嘿嘿，終於抓到了」，勝利是神木「天亮了」
+  // 結算前先轉場：敗北是敵人得意台詞，勝利是警察取締；達成連勝條件再加暗示轉場
   function endGame(won) {
     if (state.mode === 'end' || state.mode === 'endtransition') return;
     setPaused(false);
@@ -2311,7 +2355,9 @@
     UI.bossCallout.classList.add('hidden');
     hideFgDoll();
 
+    transitionStage = 'result';
     UI.endTransition.classList.toggle('win', won);
+    UI.endTransition.classList.remove('omen');
     UI.endTransitionPortrait.style.display = won ? 'none' : '';
     if (!won) UI.endTransitionPortrait.src = `assets/enemies/${currentEnemy.id}.png`;
     UI.endTransitionName.textContent = won ? T('winTransitionName') : currentEnemy.name;
@@ -2324,12 +2370,56 @@
     endTransitionTimer = setTimeout(finishEndTransition, won ? 1900 : 2300);
   }
 
+  let transitionStage = 'result';
+
+  // 結算連勝：回傳是否觸發暗示轉場（連勝 5 場且含 1 次無傷）
+  function settleStreak(won) {
+    if (currentEnemy.isHiddenBoss || !won) {
+      winStreak = { wins: 0, perfects: 0, bossPending: false };
+      saveWinStreak();
+      return false;
+    }
+    winStreak.wins++;
+    if (state.hp === state.maxHp) winStreak.perfects++;
+    let omen = false;
+    if (winStreak.wins >= 5 && winStreak.perfects >= 1 && !winStreak.bossPending) {
+      winStreak.bossPending = true;
+      omen = true;
+    }
+    saveWinStreak();
+    return omen;
+  }
+
+  function showOmenTransition() {
+    UI.endTransition.classList.remove('win');
+    UI.endTransition.classList.add('omen');
+    UI.endTransitionPortrait.style.display = '';
+    UI.endTransitionPortrait.src = 'assets/enemies/shadow_culprit.png';
+    UI.endTransitionName.textContent = T('omenName');
+    UI.endTransitionLine.textContent = T('omenLine');
+    UI.endTransitionSkip.textContent = T('transitionSkip');
+    UI.endTransition.classList.remove('hidden');
+    sfx.bossAlarm();
+    clearTimeout(endTransitionTimer);
+    endTransitionTimer = setTimeout(finishEndTransition, 2600);
+  }
+
   function finishEndTransition() {
     if (!pendingEnd) return;
     clearTimeout(endTransitionTimer);
+    if (transitionStage === 'result') {
+      const omen = settleStreak(pendingEnd.won);
+      if (omen) {
+        transitionStage = 'omen';
+        showOmenTransition();
+        return;
+      }
+    }
+    transitionStage = 'result';
     const { won, diedInPhase } = pendingEnd;
     pendingEnd = null;
     UI.endTransition.classList.add('hidden');
+    UI.endTransition.classList.remove('omen');
     showEndScreen(won, diedInPhase);
   }
   UI.endTransition.addEventListener('click', finishEndTransition);
@@ -2354,14 +2444,10 @@
       sfx.win();
       const rawWin = currentEnemy.isHiddenBoss
         ? window.UshiEndings.NORMAL_ENDINGS.boss
-        : window.UshiEndings.NORMAL_ENDINGS.regular;
+        : { ...window.UshiEndings.NORMAL_ENDINGS.regular,
+            imgId: currentEnemy.gender === 'female' ? 'win_police' : 'win_police_male' };
       endingObj = I18N ? I18N.localizeEnding(rawWin) : rawWin;
-
-      if (currentEnemy.isHiddenBoss) saveStreak(0);
-      else if (perfect) saveStreak(noDamageStreak + 1);
-      else saveStreak(0);
     } else {
-      saveStreak(0);
       let tier = 0;
       if (diedInPhase === 'phase2') {
         tier = state.phase2Timer > PHASE2_DURATION * 0.45 ? 1 : 2;
@@ -2380,13 +2466,13 @@
     UI.endBadge.textContent = endingObj.badge;
     UI.endTitle.textContent = endingObj.title;
     UI.endDesc.textContent = won && perfect && !currentEnemy.isHiddenBoss
-      ? `${endingObj.desc}${T('perfectBonus', noDamageStreak)}`
+      ? `${endingObj.desc}${T('perfectBonus', winStreak.wins)}`
       : endingObj.desc;
 
     UI.endStats.innerHTML = `
       <div class="stat-card"><div class="stat-val">${currentEnemy.name}</div><div class="stat-lbl">${T('statOpponent')}</div></div>
       <div class="stat-card"><div class="stat-val">${Math.max(0, state.hp)} / ${state.maxHp}</div><div class="stat-lbl">${T('statHp')}</div></div>
-      <div class="stat-card"><div class="stat-val">${noDamageStreak} / 3</div><div class="stat-lbl">${T('statStreak')}</div></div>
+      <div class="stat-card"><div class="stat-val">${T('streakShort', winStreak.wins, winStreak.perfects)}</div><div class="stat-lbl">${T('statStreak')}</div></div>
     `;
   }
 

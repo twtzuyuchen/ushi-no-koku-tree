@@ -2,16 +2,16 @@
   'use strict';
 
   // =========================================================
-  // 35 種結局資料表（2 種天亮警察好結局 + 33 種專屬惡搞壞結局）
+  // 35 種結局資料表（2 種警察取締好結局 + 33 種專屬惡搞壞結局）
   // tier: 0 = 一階段敗北 | 1 = 二階段前期敗北 | 2 = 二階段後期敗北
   // =========================================================
   const NORMAL_ENDINGS = {
     regular: {
       id: 'win_police',
       code: 'END-00',
-      badge: '正常好結局（03:00 天亮）',
+      badge: '正常好結局（鬧太久，警察取締）',
       title: '《凌晨三點的警笛聲》',
-      desc: '巡邏警察手電筒一照：「半夜拿五寸釘追著古蹟神木跑已經構成毀損公物罪，跟我回警局！」神木默默把樹根插回土裡裝作沒事。',
+      desc: '從兩點鬧到三點，聲響大到整條街都醒了。巡邏警察手電筒一照：「半夜拿五寸釘追著古蹟神木跑，毀損公物加妨害安寧，跟我回警局！」神木默默把樹根插回土裡裝作沒事。',
       art: 'police_regular',
     },
     boss: {
@@ -78,7 +78,7 @@
     shadow_culprit: [
       { id: 'shadow_culprit_0', code: 'BAD-XXA', title: '《柯南開場受害者》', desc: '來不及拔根就倒下，隔天響起經典 BGM，戴眼鏡小學生說「這不是自殺」。', art: 'shadow_0' },
       { id: 'shadow_culprit_1', code: 'BAD-XXB', title: '《魚線鳥居密室》', desc: '被密室魚線五花大綁吊在鳥居上，警方研究三小時搞不懂樹怎麼爬上去的。', art: 'shadow_1' },
-      { id: 'shadow_culprit_2', code: 'BAD-XXC', title: '《大吉作弊工具樹》', desc: '差點天亮仍被制服，從此每天被迫幫黑影把籤筒裡「大吉」以外的籤全藏起來。', art: 'shadow_2' },
+      { id: 'shadow_culprit_2', code: 'BAD-XXC', title: '《大吉作弊工具樹》', desc: '差點撐到警察來仍被制服，從此每天被迫幫黑影把籤筒裡「大吉」以外的籤全藏起來。', art: 'shadow_2' },
     ],
   };
 
@@ -108,7 +108,7 @@
     const isJa = i18n && i18n.getLang() === 'ja';
 
     const list = [
-      { ...loc(NORMAL_ENDINGS.regular), enemyName: isJa ? 'どの参拝者でも' : '任一參拜者' },
+      { ...loc(NORMAL_ENDINGS.regular), enemyName: isJa ? 'どの参拝者でも（男女版あり）' : '任一參拜者（男女版圖）' },
       { ...loc(NORMAL_ENDINGS.boss), enemyName: isJa ? '【隠しボス】犯人の黒影' : '隱藏大魔王・犯人黑影' },
     ];
     const nameMapZh = {
@@ -261,7 +261,8 @@
     const w = canvas.width;
     const h = canvas.height;
 
-    const cached = imgCache[ending.id];
+    const imgId = ending.imgId || ending.id;
+    const cached = imgCache[imgId];
     if (cached && cached.status === 'loaded') {
       ctx.clearRect(0, 0, w, h);
       // Cover 滿版裁切繪製，不變形
@@ -279,19 +280,19 @@
 
     if (!cached) {
       const img = new Image();
-      imgCache[ending.id] = { status: 'loading', img };
+      imgCache[imgId] = { status: 'loading', img };
       img.onload = () => {
-        imgCache[ending.id].status = 'loaded';
+        imgCache[imgId].status = 'loaded';
         drawEndingCard(canvas, ending);
       };
       img.onerror = () => {
         if (img.src.endsWith('.jpg')) {
-          img.src = `assets/endings/${ending.id}.png`;
+          img.src = `assets/endings/${imgId}.png`;
         } else {
-          imgCache[ending.id].status = 'missing';
+          imgCache[imgId].status = 'missing';
         }
       };
-      img.src = `assets/endings/${ending.id}.jpg`;
+      img.src = `assets/endings/${imgId}.jpg`;
     }
   }
 
@@ -303,12 +304,14 @@
 
     const art = ending.art;
 
-    // 1. 警察逮捕天亮好結局
+    // 1. 警察取締好結局（深夜，鬧太久被取締）
     if (art === 'police_regular' || art === 'police_boss') {
-      drawComicBackdrop(ctx, w, h, art === 'police_boss' ? '#1e3a8a' : '#f59e0b', '#fef3c7', true);
-      // 太陽升起
-      ctx.fillStyle = '#fde047';
-      ctx.beginPath(); ctx.arc(w - 60, 52, 28, 0, Math.PI * 2); ctx.fill();
+      drawComicBackdrop(ctx, w, h, '#0f172a', '#1e3a8a', true);
+      // 深夜月亮
+      ctx.fillStyle = '#fef9c3';
+      ctx.beginPath(); ctx.arc(w - 60, 52, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#16213f';
+      ctx.beginPath(); ctx.arc(w - 48, 44, 20, 0, Math.PI * 2); ctx.fill();
       // 警車
       ctx.fillStyle = '#fff'; ctx.strokeStyle = '#111'; ctx.lineWidth = 4;
       ctx.fillRect(215, 118, 170, 62); ctx.strokeRect(215, 118, 170, 62);

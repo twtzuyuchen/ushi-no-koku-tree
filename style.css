@@ -831,11 +831,22 @@ kbd {
 
 /* Gallery Modal */
 .gallery-card {
-  max-width: 780px;
-  max-height: 88%;
+  width: min(1500px, 96vw);
+  max-width: 1500px;
+  max-height: 94vh;
   display: flex;
   flex-direction: column;
-  padding: 20px 24px;
+  padding: clamp(20px, 3.5vh, 40px) clamp(24px, 3vw, 48px);
+}
+
+.gallery-card .tag {
+  font-size: clamp(15px, 2.2vh, 20px);
+  padding: 8px 20px;
+}
+
+.gallery-card .secondary-btn {
+  padding: 14px 32px;
+  font-size: clamp(17px, 2.6vh, 22px);
 }
 
 .gallery-header {
@@ -847,30 +858,38 @@ kbd {
 }
 
 .gallery-header h2 {
-  font-size: 22px;
+  font-size: clamp(26px, 4vh, 40px);
   color: #ffd166;
+  margin-top: 10px;
 }
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+  gap: clamp(12px, 1.6vh, 20px);
   overflow-y: auto;
-  padding-right: 4px;
+  padding-right: 6px;
 }
 
 .gallery-item {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  padding: 8px;
+  border-radius: 14px;
+  padding: clamp(10px, 1.6vh, 16px);
   text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 209, 102, 0.65);
 }
 
 .gallery-item.locked {
   opacity: 0.45;
   text-align: center;
-  padding: 18px 8px;
+  padding: clamp(24px, 4vh, 44px) 12px;
 }
 
 .gallery-item canvas {
@@ -882,13 +901,13 @@ kbd {
 }
 
 .gallery-item-title {
-  font-size: 13px;
+  font-size: clamp(17px, 2.6vh, 23px);
   font-weight: 900;
   color: #ffd166;
 }
 
 .gallery-item-sub {
-  font-size: 11px;
+  font-size: clamp(14px, 2.1vh, 18px);
   color: #cbd5e1;
   margin-top: 2px;
   line-height: 1.35;
@@ -1229,3 +1248,68 @@ kbd {
 }
 .lines-left { left: 0; }
 .lines-right { right: 0; transform: scaleX(-1); }
+
+
+/* Gallery detail (點圖鑑放大視窗) */
+#gallery-detail-screen {
+  z-index: 60;
+}
+
+.gallery-detail-card {
+  width: min(1200px, 95vw);
+  max-width: 1200px;
+  max-height: 94vh;
+  overflow-y: auto;
+  padding: clamp(20px, 3.5vh, 40px) clamp(24px, 3.5vw, 52px);
+}
+
+.gallery-detail-card .tag {
+  font-size: clamp(15px, 2.2vh, 20px);
+  padding: 8px 20px;
+}
+
+#gallery-detail-title {
+  font-size: clamp(30px, 4.8vh, 48px);
+  color: #ffd166;
+  margin: 14px 0 18px;
+}
+
+#gallery-detail-canvas {
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto 20px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+}
+
+#gallery-detail-desc {
+  font-size: clamp(18px, 2.8vh, 25px);
+  line-height: 1.65;
+  color: #e2e8f0;
+  margin-bottom: 26px;
+}
+
+.gallery-detail-card .secondary-btn {
+  padding: 15px 40px;
+  font-size: clamp(18px, 2.8vh, 24px);
+}
+
+/* Omen transition (黑影暗示) */
+#end-transition.omen {
+  background: radial-gradient(circle at 50% 42%, rgba(76, 29, 149, 0.4), rgba(0, 0, 0, 0.97) 74%);
+}
+
+#end-transition.omen #end-transition-portrait {
+  opacity: 0.55;
+  filter: brightness(0.55) drop-shadow(0 0 42px rgba(168, 85, 247, 0.55));
+}
+
+#end-transition.omen #end-transition-name {
+  color: #c4b5fd;
+}
+
+#end-transition.omen #end-transition-line {
+  text-shadow: 0 4px 0 rgba(46, 16, 101, 0.95), 0 0 38px rgba(168, 85, 247, 0.7);
+}

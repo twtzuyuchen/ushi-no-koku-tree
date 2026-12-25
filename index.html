@@ -18,7 +18,7 @@
         <div class="hud-box">
           <div class="hud-label">樹皮耐久度 (HP)</div>
           <div id="hp-hearts">🪵🪵🪵🪵🪵</div>
-          <div id="streak-hud" class="hud-sub">無傷連勝：0 / 3</div>
+          <div id="streak-hud" class="hud-sub">連勝：0 / 5（無傷 0 次）</div>
         </div>
 
         <div class="hud-box center-box">
@@ -75,7 +75,7 @@
         <div class="skill-pill" id="skill-shake">
           <span class="key-cap">SPACE</span> 搖晃樹冠（掃飛鋼釘＆吹熄蠟燭飛彈） <span id="shake-cd">就緒</span>
         </div>
-        <div class="tip-pill">🔥 1v1 宿命對決：閃過所有白爛招式撐到 03:00 天亮！</div>
+        <div class="tip-pill">🔥 1v1 宿命對決：閃過所有白爛招式撐到 03:00 警察來取締！</div>
       </div>
     </div>
 
@@ -132,7 +132,7 @@
       </div>
     </div>
 
-    <!-- End Transition (被抓到/天亮轉場，先於結局卡) -->
+    <!-- End Transition (被抓到/警察取締/暗示轉場，先於結局卡) -->
     <div id="end-transition" class="hidden">
       <img id="end-transition-portrait" alt="" />
       <div id="end-transition-name"></div>
@@ -144,7 +144,7 @@
     <div id="end-screen" class="overlay hidden">
       <div class="title-card end-card">
         <div id="end-badge" class="tag">結算</div>
-        <h1 id="end-title">凌晨 03:00 — 平安天亮！</h1>
+        <h1 id="end-title">凌晨三點的警笛聲</h1>
         <canvas id="ending-card-canvas" width="460" height="215"></canvas>
         <p id="end-desc" class="subtitle"></p>
         <div id="end-stats" class="stats-grid"></div>
@@ -170,11 +170,22 @@
         <div class="gallery-header">
           <div>
             <div class="tag">結局收集圖鑑</div>
-            <h2>已解鎖：<span id="gallery-progress">0 / 35</span></h2>
+            <h2><span id="gallery-progress">已解鎖：0 / 35</span></h2>
           </div>
           <button id="btn-gallery-close" class="secondary-btn">關閉</button>
         </div>
         <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </div>
+
+    <!-- Gallery Detail Overlay (點圖鑑放大) -->
+    <div id="gallery-detail-screen" class="overlay hidden">
+      <div class="title-card gallery-detail-card">
+        <div id="gallery-detail-badge" class="tag">END-00</div>
+        <h2 id="gallery-detail-title"></h2>
+        <canvas id="gallery-detail-canvas" width="920" height="430"></canvas>
+        <p id="gallery-detail-desc"></p>
+        <button id="btn-gallery-detail-close" class="secondary-btn">關閉</button>
       </div>
     </div>
 
