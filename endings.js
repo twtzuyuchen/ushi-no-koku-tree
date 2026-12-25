@@ -108,7 +108,7 @@
     const isJa = i18n && i18n.getLang() === 'ja';
 
     const list = [
-      { ...loc(NORMAL_ENDINGS.regular), enemyName: isJa ? '任意の参拝者' : '任一參拜者' },
+      { ...loc(NORMAL_ENDINGS.regular), enemyName: isJa ? 'どの参拝者でも' : '任一參拜者' },
       { ...loc(NORMAL_ENDINGS.boss), enemyName: isJa ? '【隠しボス】犯人の黒影' : '隱藏大魔王・犯人黑影' },
     ];
     const nameMapZh = {
