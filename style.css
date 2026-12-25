@@ -888,7 +888,9 @@ kbd {
 }
 
 .records-card {
-  max-width: 560px;
+  width: min(780px, 94vw);
+  max-width: 780px;
+  padding: clamp(24px, 4vh, 40px) clamp(28px, 4vw, 48px);
   max-height: 94%;
   overflow-y: auto;
   text-align: left;
@@ -905,8 +907,8 @@ kbd {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 18px;
-  font-size: 16px;
+  padding: 16px 24px;
+  font-size: clamp(18px, 2.6vh, 23px);
   background: rgba(255, 255, 255, 0.03);
 }
 
@@ -928,4 +930,19 @@ kbd {
   font-size: 0.85em;
   padding: 3px 12px;
   border-radius: 6px;
+}
+
+
+.records-card .tag {
+  font-size: 16px;
+  padding: 7px 18px;
+}
+
+.records-card .gallery-header h2 {
+  font-size: clamp(26px, 4vh, 36px);
+}
+
+.records-card .secondary-btn {
+  padding: 14px 30px;
+  font-size: 19px;
 }
