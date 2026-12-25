@@ -5,6 +5,12 @@
   user-select: none;
 }
 
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 body {
   background: #070912;
   color: #f4f1ea;
@@ -12,8 +18,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
 }
 
 /* itch.io 16:9 響應式畫布容器 */

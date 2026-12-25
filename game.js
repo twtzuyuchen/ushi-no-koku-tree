@@ -830,7 +830,15 @@
   });
 
   const keys = {};
+  // 遊戲按鍵一律 preventDefault：方向鍵/空白鍵不捲動頁面（itch iframe 內也要擋，
+  // 否則捲動會鏈到外層頁面，整頁上下左右跑、遊戲畫面不見）
+  const GAME_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'Enter', 'Escape', 'KeyP',
+    'PageUp', 'PageDown', 'Home', 'End',
+  ]);
   window.addEventListener('keydown', (e) => {
+    if (GAME_KEYS.has(e.code)) e.preventDefault();
     keys[e.code] = true;
     if (e.code === 'Escape' || e.code === 'KeyP') {
       if (paused || state.mode === 'phase1' || state.mode === 'phase2') { togglePause(); return; }
@@ -853,7 +861,12 @@
       }
     }
   });
-  window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+  window.addEventListener('keyup', (e) => {
+    if (GAME_KEYS.has(e.code)) e.preventDefault();
+    keys[e.code] = false;
+  });
+  // 點遊戲畫面時確保焦點在遊戲文件內，按鍵不外溢到外層頁面
+  window.addEventListener('pointerdown', () => { window.focus(); });
 
   const PHASE1_TARGET_DODGES = 5;
   const PHASE2_DURATION = 45;
