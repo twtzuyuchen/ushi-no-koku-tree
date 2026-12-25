@@ -1196,7 +1196,9 @@
   // 8. 轉場動畫：拔根！鏡頭平滑飛升成第三人稱
   // =========================================================
   const transStartPos = new THREE.Vector3();
-  const transEndPos = new THREE.Vector3(0, 14.5, 13.5);
+  const transEndPos = new THREE.Vector3(0, 15.5, 14.5);
+  // 第二階段鏡頭焦點（死區＋緩動跟隨，避免畫面跟著玩家上下左右晃）
+  const camFocus = new THREE.Vector3(0, 0, 0);
 
   function startTransitionToPhase2() {
     state.mode = 'transition';
@@ -1237,6 +1239,7 @@
       p1Attacker = null;
 
       state.mode = 'phase2';
+      camFocus.set(treeGroup.position.x, 0, treeGroup.position.z);
       state.phase2Timer = PHASE2_DURATION;
       state.shakeCooldown = 0;
       spawnPhase2Boss();
@@ -1841,12 +1844,30 @@
       legL.rotation.x *= 0.8; legR.rotation.x *= 0.8; treeGroup.position.y *= 0.8;
     }
 
-    // 完整大圖跟隨鏡頭（跟著神木跑遍整座神社！）
-    const desiredCam = new THREE.Vector3(treeGroup.position.x, 14.5, treeGroup.position.z + 13.5);
-    camera.position.lerp(desiredCam, Math.min(1, dt * 6));
-    camera.position.x += (Math.random() - 0.5) * state.cameraShake;
-    camera.position.y += (Math.random() - 0.5) * state.cameraShake;
-    camera.lookAt(treeGroup.position.x, 1.2, treeGroup.position.z);
+    // 第二階段鏡頭：死區＋緩動跟隨
+    // 玩家在死區內移動鏡頭完全不動；超出死區焦點才平滑追上，
+    // lookAt 焦點而非玩家，避免整個畫面跟著玩家上下左右滑。
+    const DEAD_X = 6.5, DEAD_Z = 4.5;
+    const pdx = treeGroup.position.x - camFocus.x;
+    const pdz = treeGroup.position.z - camFocus.z;
+    let targetFocusX = camFocus.x, targetFocusZ = camFocus.z;
+    if (pdx > DEAD_X) targetFocusX = treeGroup.position.x - DEAD_X;
+    else if (pdx < -DEAD_X) targetFocusX = treeGroup.position.x + DEAD_X;
+    if (pdz > DEAD_Z) targetFocusZ = treeGroup.position.z - DEAD_Z;
+    else if (pdz < -DEAD_Z) targetFocusZ = treeGroup.position.z + DEAD_Z;
+    targetFocusX = THREE.MathUtils.clamp(targetFocusX, -ARENA_HALF + 9, ARENA_HALF - 9);
+    targetFocusZ = THREE.MathUtils.clamp(targetFocusZ, -ARENA_HALF + 9, ARENA_HALF - 9);
+    const camSmooth = 1 - Math.exp(-dt * 2.4);
+    camFocus.x += (targetFocusX - camFocus.x) * camSmooth;
+    camFocus.z += (targetFocusZ - camFocus.z) * camSmooth;
+    // 震屏只作暫時偏移，不寫回鏡頭基準位置，避免抖動累積
+    const shakeAmp = state.cameraShake * 0.55;
+    camera.position.set(
+      camFocus.x + (Math.random() - 0.5) * shakeAmp,
+      15.5 + (Math.random() - 0.5) * shakeAmp,
+      camFocus.z + 14.5
+    );
+    camera.lookAt(camFocus.x, 1.2, camFocus.z);
 
     // 繪製右下角神社境內小地圖
     drawMinimap();
