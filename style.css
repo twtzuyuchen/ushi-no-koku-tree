@@ -539,8 +539,8 @@ body {
   color: #ffd166;
   border: 1.5px solid rgba(255, 209, 102, 0.55);
   border-radius: 999px;
-  padding: 7px 16px;
-  font-size: 13px;
+  padding: 12px 26px;
+  font-size: 19px;
   font-weight: 800;
   cursor: pointer;
   z-index: 30;
@@ -876,7 +876,8 @@ kbd {
 
 /* Move instruction line + records table */
 #title-screen .move-desc {
-  font-size: clamp(15px, 2.2vh, 19px);
+  font-size: clamp(19px, 3vh, 26px);
+  font-weight: 700;
   color: #e2e8f0;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -920,4 +921,11 @@ kbd {
 .records-val {
   font-weight: 800;
   color: #ffd166;
+}
+
+
+#title-screen .move-desc kbd {
+  font-size: 0.85em;
+  padding: 3px 12px;
+  border-radius: 6px;
 }
