@@ -1,4 +1,4 @@
-# 丑時神木大逃亡
+# 丑時參拜之你是樹
 
 ▶️ 試玩：https://twtzuyuchen.github.io/ushi-no-koku-tree/
 

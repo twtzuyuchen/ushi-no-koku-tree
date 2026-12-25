@@ -644,7 +644,6 @@
     hp: document.getElementById('hp-hearts'),
     streakHud: document.getElementById('streak-hud'),
     enemyNameHud: document.getElementById('enemy-name-hud'),
-    titleStreak: document.getElementById('title-streak'),
     phaseBadge: document.getElementById('phase-badge'),
     clock: document.getElementById('clock-display'),
     meterLabel: document.getElementById('meter-label'),
@@ -708,7 +707,6 @@
   function applyStaticI18n() {
     if (!I18N) return;
     document.getElementById('btn-lang').textContent = T('langBtn');
-    document.getElementById('title-tag').textContent = T('titleTag');
     document.getElementById('title-main').textContent = T('gameTitle');
     document.getElementById('title-sub').textContent = T('gameSubtitle');
     document.getElementById('p1-title').textContent = T('p1Title');
@@ -741,12 +739,8 @@
 
   function refreshStreakUI() {
     if (noDamageStreak >= 3) {
-      UI.titleStreak.textContent = T('streakTitleBoss');
-      UI.titleStreak.classList.add('boss-ready');
       UI.streakHud.textContent = T('streakBossHud');
     } else {
-      UI.titleStreak.textContent = T('streakTitleNormal', noDamageStreak);
-      UI.titleStreak.classList.remove('boss-ready');
       UI.streakHud.textContent = T('streakNormal', noDamageStreak);
     }
   }
