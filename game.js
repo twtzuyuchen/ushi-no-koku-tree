@@ -760,6 +760,7 @@
     UI.btnRestart.textContent = T('btnRestart');
     document.getElementById('share-label').textContent = T('shareLabel');
     document.getElementById('btn-share-copy').textContent = T('shareCopy');
+    document.getElementById('btn-share-download').textContent = T('shareDownload');
     document.getElementById('pause-title').textContent = T('pauseTitle');
     document.getElementById('pause-sub').textContent = T('pauseSub');
     document.getElementById('btn-resume').textContent = T('btnResume');
@@ -2497,6 +2498,16 @@
     window.UshiEndings.drawEndingCard(UI.endingCanvas, endingObj);
 
     lastEndingTitle = endingObj.title;
+    lastShare = {
+      code: endingObj.code, title: endingObj.title, badge: endingObj.badge,
+      imgId: endingObj.imgId || endingObj.id, ending: endingObj,
+      enemyName: currentEnemy.name,
+      hp: Math.max(0, state.hp), maxHp: state.maxHp,
+      won, perfect,
+      wins: winStreak.wins, perfects: winStreak.perfects,
+      gallery: window.UshiEndings.getUnlockedSet().size,
+      galleryTotal: window.UshiEndings.getAllEndingsList().length,
+    };
     UI.endBadge.textContent = endingObj.badge;
     UI.endTitle.textContent = endingObj.title;
     UI.endDesc.textContent = won && perfect && !currentEnemy.isHiddenBoss
@@ -2510,45 +2521,183 @@
     `;
   }
 
-  // 社群分享（結局卡）
-  const GAME_URL = 'https://twtzuyuchen.github.io/ushi-no-koku-tree/';
+  // 社群分享（結局卡）：文案帶成績、分享圖、連結統一指向 itch 正式頁
+  const GAME_URL = 'https://yahikoashs.itch.io/ushi-no-koku-tree';
   let lastEndingTitle = '';
+  let lastShare = null;
+
+  function shareData() {
+    return lastShare || {
+      code: 'END-00', title: lastEndingTitle, badge: '', imgId: 'win_police', ending: null,
+      enemyName: currentEnemy ? currentEnemy.name : '', hp: 0, maxHp: 5,
+      won: false, perfect: false, wins: winStreak.wins, perfects: winStreak.perfects,
+      gallery: window.UshiEndings ? window.UshiEndings.getUnlockedSet().size : 0,
+      galleryTotal: 35,
+    };
+  }
+
   function shareUrls() {
-    const text = T('shareText', lastEndingTitle);
+    const d = shareData();
+    const text = T('shareText', d);
+    const shortText = T('shareTextShort', d);
     const encText = encodeURIComponent(text);
     const encUrl = encodeURIComponent(GAME_URL);
     return {
-      text,
+      text, shortText, data: d,
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${encUrl}&quote=${encText}`,
-      threads: `https://www.threads.net/intent/post?text=${encodeURIComponent(`${text} ${GAME_URL}`)}`,
-      x: `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`,
+      threads: `https://www.threads.net/intent/post?text=${encodeURIComponent(`${text}\n${GAME_URL}`)}`,
+      x: `https://twitter.com/intent/tweet?text=${encodeURIComponent(shortText)}&url=${encUrl}`,
     };
   }
+
+  function shareFeedback(msg) {
+    const feedback = document.getElementById('share-feedback');
+    feedback.textContent = msg;
+    clearTimeout(shareFeedback._t);
+    shareFeedback._t = setTimeout(() => { feedback.textContent = ''; }, 6000);
+  }
+
   async function copyShareText(feedbackKey) {
     const { text } = shareUrls();
-    const feedback = document.getElementById('share-feedback');
     try {
-      await navigator.clipboard.writeText(`${text} ${GAME_URL}`);
-      feedback.textContent = T(feedbackKey);
+      await navigator.clipboard.writeText(`${text}\n${GAME_URL}`);
+      shareFeedback(T(feedbackKey));
     } catch (e) {
-      feedback.textContent = `${text} ${GAME_URL}`;
+      shareFeedback(`${text} ${GAME_URL}`);
     }
-    setTimeout(() => { feedback.textContent = ''; }, 4000);
   }
+
+  // 結局分享圖：1200×675，結局圖＋標題＋成績排版成一張卡
+  function loadEndingImage(imgId) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      const timer = setTimeout(() => resolve(null), 4000);
+      img.onload = () => { clearTimeout(timer); resolve(img); };
+      img.onerror = () => {
+        if (img.src.endsWith('.jpg')) img.src = `assets/endings/${imgId}.png`;
+        else { clearTimeout(timer); resolve(null); }
+      };
+      img.src = `assets/endings/${imgId}.jpg`;
+    });
+  }
+
+  async function buildShareCardCanvas() {
+    const d = shareData();
+    const W = 1200, H = 675;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#111a30'); grad.addColorStop(1, '#0a0f1e');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 6;
+    ctx.strokeRect(3, 3, W - 6, H - 6);
+
+    const font = (w, px) => `${w} ${px}px "Noto Sans TC", "Hiragino Sans", sans-serif`;
+    // 頁首：遊戲名＋結局編號
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffd166'; ctx.font = font(900, 34); ctx.textAlign = 'left';
+    ctx.fillText(`🌲 ${T('gameTitle')}`, 44, 46);
+    ctx.textAlign = 'right'; ctx.font = font(900, 30);
+    ctx.fillText(d.code, W - 44, 46);
+
+    // 結局圖（cover 裁切；載不到圖就用結局卡 canvas 保底）
+    const ix = 44, iy = 82, iw = W - 88, ih = 344;
+    ctx.save();
+    ctx.beginPath(); ctx.roundRect(ix, iy, iw, ih, 16); ctx.clip();
+    const img = await loadEndingImage(d.imgId);
+    if (img) {
+      const scale = Math.max(iw / img.width, ih / img.height);
+      ctx.drawImage(img, ix + (iw - img.width * scale) / 2, iy + (ih - img.height * scale) / 2,
+        img.width * scale, img.height * scale);
+    } else {
+      ctx.drawImage(UI.endingCanvas, ix, iy, iw, ih);
+    }
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(255,209,102,0.85)'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.roundRect(ix, iy, iw, ih, 16); ctx.stroke();
+
+    // 結局標題
+    ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.font = font(900, 52);
+    ctx.fillText(d.title, W / 2, iy + ih + 48, W - 120);
+
+    // 成績排：對手／樹皮／連勝／圖鑑
+    const stats = [
+      [d.enemyName, T('statOpponent')],
+      [`${d.hp} / ${d.maxHp}${d.perfect ? ' ✨' : ''}`, T('statHp')],
+      [T('streakShort', d.wins, d.perfects), T('statStreak')],
+      [`${d.gallery} / ${d.galleryTotal}`, T('recEndings')],
+    ];
+    const bw = (W - 88 - 3 * 18) / 4, by = iy + ih + 92, bh = 78;
+    stats.forEach(([val, lbl], i) => {
+      const x = 44 + i * (bw + 18);
+      ctx.fillStyle = 'rgba(255,255,255,0.07)';
+      ctx.beginPath(); ctx.roundRect(x, by, bw, bh, 14); ctx.fill();
+      ctx.fillStyle = '#ffd166'; ctx.font = font(900, 31);
+      ctx.fillText(String(val), x + bw / 2, by + 28, bw - 16);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = font(700, 21);
+      ctx.fillText(lbl, x + bw / 2, by + 58, bw - 16);
+    });
+
+    // 頁尾：挑釁句＋連結
+    ctx.fillStyle = '#e2e8f0'; ctx.font = font(800, 27);
+    ctx.fillText(`${T('shareCardChallenge')}  ${GAME_URL.replace('https://', '')}`, W / 2, H - 34, W - 100);
+    return canvas;
+  }
+
+  async function buildShareCardFile() {
+    const canvas = await buildShareCardCanvas();
+    const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+    const d = shareData();
+    return new File([blob], `ushi-ending-${d.code}.png`, { type: 'image/png' });
+  }
+
+  async function downloadShareCard(feedbackKey = 'shareDownloaded') {
+    if (feedbackKey) shareFeedback(T(feedbackKey));
+    const file = await buildShareCardFile();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file);
+    a.download = file.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    return file;
+  }
+
   document.querySelectorAll('.share-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const kind = btn.dataset.share;
       const urls = shareUrls();
       if (kind === 'facebook' || kind === 'threads' || kind === 'x') {
-        window.open(urls[kind], '_blank', 'noopener,width=640,height=560');
+        // 桌面網頁 intent 無法附圖：文案帶成績＋連結預覽，提示可下載結局卡手動附圖
+        window.open(urls[kind], '_blank', 'noopener,width=680,height=640');
+        shareFeedback(T('shareAttachHint'));
       } else if (kind === 'instagram') {
-        // IG 沒有網頁分享連結：手機走系統分享選單，桌機複製文字貼上
+        // IG 優先帶結局卡圖走系統分享；不支援檔案分享就下載圖＋複製文案
+        let shared = false;
         if (navigator.share) {
-          try { await navigator.share({ title: T('gameTitle'), text: urls.text, url: GAME_URL }); }
-          catch (e) { /* 使用者取消分享 */ }
-        } else {
+          try {
+            const file = await buildShareCardFile();
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: T('gameTitle'), text: `${urls.text}\n${GAME_URL}`, files: [file] });
+              shared = true;
+            }
+          } catch (e) { if (e && e.name === 'AbortError') shared = true; }
+          if (!shared) {
+            try {
+              await navigator.share({ title: T('gameTitle'), text: urls.text, url: GAME_URL });
+              shared = true;
+            } catch (e) { if (e && e.name === 'AbortError') shared = true; }
+          }
+        }
+        if (!shared) {
+          await downloadShareCard(null);
           copyShareText('shareIgCopied');
         }
+      } else if (kind === 'download') {
+        await downloadShareCard();
       } else if (kind === 'copy') {
         copyShareText('shareCopied');
       }
@@ -2570,6 +2719,16 @@
       UI.endTitle.textContent = found.title;
       UI.endDesc.textContent = found.desc;
       window.UshiEndings.drawEndingCard(UI.endingCanvas, found);
+      lastEndingTitle = found.title;
+      lastShare = {
+        code: found.code, title: found.title, badge: found.badge,
+        imgId: found.imgId || found.id, ending: found,
+        enemyName: found.enemyName, hp: 5, maxHp: 5,
+        won: found.code.startsWith('END'), perfect: false,
+        wins: winStreak.wins, perfects: winStreak.perfects,
+        gallery: window.UshiEndings.getUnlockedSet().size,
+        galleryTotal: window.UshiEndings.getAllEndingsList().length,
+      };
       UI.endStats.innerHTML = `
         <div class="stat-card"><div class="stat-val">${found.code}</div><div class="stat-lbl">${T('statCode')}</div></div>
         <div class="stat-card"><div class="stat-val">${found.enemyName}</div><div class="stat-lbl">${T('statEnemy')}</div></div>
@@ -2593,7 +2752,7 @@
       pickAttack: () => { if (boss) pickNextBossAttack(); return boss ? boss.action : null; },
       secondary: () => { if (!boss) return null; const k = SECONDARY_ATTACK[currentEnemy.id]; if (k === 'clone') triggerCloneAttack(); else if (k === 'spiral') triggerSpiralAttack(); else if (k === 'bomb') triggerBombAttack(); else triggerMinionAttack(); return k; },
       setHp: (v) => { state.hp = v; state.invuln = 0; },
-      shareUrls, togglePause, isPaused: () => paused,
+      shareUrls, buildShareCardCanvas, downloadShareCard, togglePause, isPaused: () => paused,
     };
   }
 
