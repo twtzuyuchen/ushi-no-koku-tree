@@ -495,9 +495,10 @@ body {
   background: #ffd166;
   color: #111;
   font-weight: 900;
-  padding: 2px 7px;
-  border-radius: 5px;
-  margin-right: 6px;
+  padding: 4px 14px;
+  border-radius: 8px;
+  margin-right: 10px;
+  font-size: 1.05em;
   font-size: 12px;
 }
 
@@ -1051,17 +1052,17 @@ kbd {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-top: 26px;
+  gap: clamp(14px, 1.2vw, 22px);
+  margin-top: clamp(30px, 4vh, 44px);
 }
 #share-label {
-  font-size: clamp(18px, 2.8vh, 23px);
+  font-size: clamp(25px, 3.8vh, 34px);
   font-weight: 800;
   color: #cbd5e1;
 }
 .share-btn {
-  padding: 14px 28px;
-  font-size: clamp(17px, 2.6vh, 22px);
+  padding: clamp(18px, 2.6vh, 26px) clamp(34px, 3vw, 52px);
+  font-size: clamp(23px, 3.6vh, 32px);
   font-weight: 800;
   color: #fff;
   background: rgba(255,255,255,0.08);
@@ -1072,9 +1073,9 @@ kbd {
 }
 .share-btn:hover { background: rgba(255,209,102,0.22); transform: translateY(-2px); }
 .share-feedback {
-  min-height: 26px;
-  margin-top: 12px;
-  font-size: 17px;
+  min-height: 34px;
+  margin-top: 16px;
+  font-size: clamp(19px, 2.8vh, 24px);
   color: #7ae582;
   font-weight: 700;
 }
@@ -1082,57 +1083,67 @@ kbd {
 
 /* ===== HUD scale-up (wide screens) ===== */
 #hud { padding: clamp(16px, 2.2vh, 28px) clamp(20px, 1.6vw, 40px); }
-.hud-top { gap: clamp(12px, 1vw, 24px); }
+.hud-top { gap: clamp(12px, 1vw, 24px); position: relative; }
+.center-box {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+#btn-pause { margin-left: auto; }
 .hud-box {
-  padding: clamp(12px, 1.6vh, 20px) clamp(16px, 1.2vw, 28px);
-  min-width: clamp(200px, 15vw, 360px);
+  padding: clamp(16px, 2vh, 28px) clamp(22px, 1.6vw, 40px);
+  min-width: clamp(260px, 18vw, 480px);
   border-radius: 14px;
 }
-.center-box { min-width: clamp(260px, 19vw, 460px); }
-.right-box { min-width: clamp(240px, 17vw, 400px); }
-.hud-label { font-size: clamp(15px, 1.05vw, 22px); margin-bottom: 6px; font-weight: 700; }
-.hud-sub { font-size: clamp(15px, 1.05vw, 22px); margin-top: 5px; }
-#hp-hearts { font-size: clamp(28px, 2.1vw, 44px); letter-spacing: 4px; line-height: 1.15; }
-#phase-badge { font-size: clamp(16px, 1.15vw, 24px); }
-#clock-display { font-size: clamp(38px, 2.7vw, 58px); line-height: 1.1; }
-.bar-bg { height: clamp(16px, 1.1vw, 24px); margin: 8px 0 10px; }
-#score-text { font-size: clamp(15px, 1.05vw, 22px); font-weight: 700; }
-#toast-area { top: clamp(150px, 19vh, 210px); gap: 10px; z-index: 9; }
+.center-box { min-width: clamp(340px, 24vw, 620px); }
+.right-box { min-width: clamp(300px, 20vw, 520px); }
+.hud-label { font-size: clamp(19px, 1.35vw, 31px); margin-bottom: 6px; font-weight: 700; }
+.hud-sub { font-size: clamp(19px, 1.35vw, 31px); margin-top: 5px; }
+#hp-hearts { font-size: clamp(38px, 2.8vw, 68px); letter-spacing: 6px; line-height: 1.15; }
+#phase-badge { font-size: clamp(21px, 1.5vw, 35px); }
+#clock-display { font-size: clamp(52px, 3.6vw, 86px); line-height: 1.1; }
+.bar-bg { height: clamp(22px, 1.5vw, 34px); margin: 8px 0 10px; }
+#score-text { font-size: clamp(19px, 1.35vw, 31px); font-weight: 700; }
+#toast-area { top: clamp(225px, 27vh, 320px); gap: 10px; z-index: 9; }
 .toast {
-  font-size: clamp(18px, 1.35vw, 28px);
-  padding: clamp(9px, 1.2vh, 14px) clamp(18px, 1.4vw, 30px);
+  font-size: clamp(23px, 1.75vw, 39px);
+  padding: clamp(12px, 1.6vh, 19px) clamp(24px, 1.9vw, 42px);
   border-width: 2px;
   white-space: nowrap;
 }
 #boss-callout {
-  top: clamp(215px, 27vh, 300px);
-  font-size: clamp(26px, 1.9vw, 40px);
-  padding: clamp(10px, 1.4vh, 16px) clamp(24px, 2vw, 44px);
+  top: clamp(310px, 38vh, 440px);
+  font-size: clamp(34px, 2.5vw, 56px);
+  padding: clamp(14px, 1.9vh, 22px) clamp(32px, 2.6vw, 58px);
 }
 #dodge-prompt {
-  font-size: clamp(32px, 2.4vw, 50px);
-  padding: clamp(12px, 1.8vh, 20px) clamp(28px, 2.2vw, 48px);
+  font-size: clamp(42px, 3.2vw, 70px);
+  padding: clamp(16px, 2.4vh, 27px) clamp(38px, 3vw, 66px);
 }
 .skill-pill, .tip-pill {
-  font-size: clamp(15px, 1.05vw, 22px);
-  padding: clamp(10px, 1.4vh, 16px) clamp(16px, 1.2vw, 28px);
+  font-size: clamp(20px, 1.45vw, 33px);
+  padding: clamp(14px, 1.9vh, 22px) clamp(22px, 1.7vw, 40px);
   border-radius: 12px;
 }
 #minimap {
-  width: clamp(150px, 10vw, 230px);
-  height: clamp(150px, 10vw, 230px);
-  bottom: clamp(80px, 11vh, 120px);
+  width: clamp(200px, 13.5vw, 350px);
+  height: clamp(200px, 13.5vw, 350px);
+  bottom: clamp(110px, 14vh, 170px);
+  right: clamp(20px, 1.6vw, 40px);
+  border-width: 3px;
 }
-.fg-doll-label { font-size: clamp(15px, 1.1vw, 22px); padding: 6px 16px; }
-#waist-pop { font-size: clamp(30px, 2.2vw, 46px); }
+.fg-doll-label { font-size: clamp(20px, 1.45vw, 32px); padding: 9px 24px; }
+#waist-pop { font-size: clamp(40px, 3vw, 64px); }
 
 /* Pause button + menu */
 #btn-pause {
   pointer-events: auto;
   flex-shrink: 0;
-  width: clamp(56px, 4vw, 84px);
-  height: clamp(56px, 4vw, 84px);
-  font-size: clamp(26px, 1.9vw, 40px);
+  width: clamp(78px, 5.4vw, 128px);
+  height: clamp(78px, 5.4vw, 128px);
+  font-size: clamp(38px, 2.7vw, 62px);
   line-height: 1;
   color: #ffd166;
   background: rgba(10, 14, 28, 0.78);

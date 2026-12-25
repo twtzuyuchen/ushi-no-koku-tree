@@ -9,80 +9,80 @@
       id: 'hanger',
       name: '丟衣架復仇者',
       motive: '「我只是沒把衣架收好，他竟然對我翻白眼！！」',
-      moveName: '【衣架迴力鏢】',
-      moveDesc: '甩出塑膠衣架，飛到底還會折返偷襲背後',
+      moveName: '【衣架迴力鏢】＋【分身包夾】',
+      moveDesc: '甩出折返衣架＋分身從死角包夾突襲',
       robeColor: '#f8f9fa',
     },
     {
       id: 'lemon',
       name: '唐揚雞原教旨主義者',
       motive: '「他連問都沒問，就把檸檬汁擠在整盤唐揚雞上…我明明想先吃原味的！！」',
-      moveName: '【暴走檸檬酸液】',
-      moveDesc: '拋物線丟檸檬，落地爆開酸液緩速池',
+      moveName: '【暴走檸檬酸液】＋【延遲檸檬炸彈】',
+      moveDesc: '拋物線檸檬酸液池＋落地延遲爆炸',
       robeColor: '#fffbeb',
     },
     {
       id: 'architect',
       name: '對稱強迫症建築師',
       motive: '「建築就是要對稱！客戶竟然要我設計不規則肉圓型！」',
-      moveName: '【絕對對稱落磚陣】',
-      moveDesc: '紅圈預警後，磚塊從天而降、左右對稱砸下',
+      moveName: '【絕對對稱落磚陣】＋【召喚圖紙小弟】',
+      moveDesc: '對稱落磚＋召喚小弟追著啃樹皮',
       robeColor: '#f1f5f9',
     },
     {
       id: 'read_msg',
       name: '已讀三分鐘玻璃心',
       motive: '「我傳『在嗎？』給他，他已讀了整整三分鐘才回『怎麼了』！這個花心渣！」',
-      moveName: '【連環訊息轟炸】',
-      moveDesc: '追蹤手機＋「？」訊息泡泡連環轟炸',
+      moveName: '【連環訊息轟炸】＋【分身包夾】',
+      moveDesc: '追蹤手機連環轟炸＋分身四面包夾（還會瞬移）',
       robeColor: '#eff6ff',
     },
     {
       id: 'tea_10cc',
       name: '10cc 麥茶室友',
       motive: '「室友每次喝麥茶都故意留最後一口放回冰箱，只為了不想洗空瓶子！！！」',
-      moveName: '【最後一口打滑池】',
-      moveDesc: '蛇行空寶特瓶＋10cc 麥茶緩速地毯',
+      moveName: '【最後一口打滑池】＋【旋轉寶特瓶彈幕】',
+      moveDesc: '蛇行空瓶＋打滑池＋旋轉全方位彈幕',
       robeColor: '#fef3c7',
     },
     {
       id: 'spoiler',
       name: '被劇透的推理書蟲',
       motive: '「我剛翻到第 12 頁，他在旁邊瞄了一眼說：『喔這本兇手是管家啦！』」',
-      moveName: '【劇透音波砲】',
-      moveDesc: '擴散音波環＋拋物線砸厚重推理小說',
+      moveName: '【劇透音波砲】＋【召喚書本小弟】',
+      moveDesc: '音波環＋砸推理小說＋召喚書本小弟',
       robeColor: '#f5f3ff',
     },
     {
       id: 'boba',
       name: '最後一顆珍珠怨靈',
       motive: '「我吸了十五分鐘，最後一顆珍珠一直卡在杯底吸不上來，店員一定對我下咒了！」',
-      moveName: '【吸管珍珠機關槍】',
-      moveDesc: '用粗吸管狂射會撞牆反彈的彈性珍珠',
+      moveName: '【吸管珍珠機關槍】＋【旋轉珍珠彈幕】',
+      moveDesc: '反彈珍珠連射＋旋轉全方位彈幕',
       robeColor: '#fdf2f8',
     },
     {
       id: 'pudding',
       name: '布丁封膜偏執狂',
       motive: '「他把布丁封膜撕成三角形留一半黏在杯緣，我看著那片塑膠整晚睡不著！！」',
-      moveName: '【焦糖黏液封印】',
-      moveDesc: '拋物線丟布丁，落地化成焦糖減速沼',
+      moveName: '【焦糖黏液封印】＋【延遲布丁炸彈】',
+      moveDesc: '布丁焦糖沼＋落地延遲爆炸',
       robeColor: '#fef9c3',
     },
     {
       id: 'pineapple_bun',
       name: '最後一顆菠蘿麵包早鳥',
       motive: '「我排了四十分鐘！前面那個人買走最後三個菠蘿麵包還回頭對我笑！！」',
-      moveName: '【菠蘿皮碎屑風暴】',
-      moveDesc: '菠蘿麵包從天而降＋外皮碎屑散射',
+      moveName: '【菠蘿皮碎屑風暴】＋【旋轉菠蘿彈幕】',
+      moveDesc: '菠蘿麵包雨＋碎屑散射＋旋轉全方位彈幕',
       robeColor: '#ffedd5',
     },
     {
       id: 'hotpot',
       name: '火鍋原則份子',
       motive: '「他竟然把香菜、三色豆跟芋頭都丟進火鍋！！」',
-      moveName: '【禁果三寶熱湯砲】',
-      moveDesc: '拋丟香菜三色豆芋頭，落地化成芋泥減速池',
+      moveName: '【禁果三寶熱湯砲】＋【延遲火鍋炸彈】',
+      moveDesc: '拋丟禁果三寶＋落地延遲爆炸',
       robeColor: '#fef2f2',
     },
   ];
@@ -92,8 +92,8 @@
     isHiddenBoss: true,
     name: '【隱藏大魔王】犯人黑影',
     motive: '「我其實沒有仇人……只是上次抽籤抽到『小吉』不是『大吉』，氣到決定釘爆這棵神木！結果你長腳跑了？很沒面子欸！」',
-    moveName: '【魚線密室】＋【真假紅圈瞬移】＋【360°噴釘】＋【九連蠟燭】',
-    moveDesc: '全身漆黑的柯南標準犯人，所有白爛招式全面強化！',
+    moveName: '【魚線密室】＋【分身包夾】＋【真假紅圈瞬移】＋【360°噴釘】',
+    moveDesc: '全身漆黑的柯南標準犯人，連分身包夾都使出來了！',
     robeColor: '#050507',
   };
 
@@ -858,6 +858,8 @@
   const projectiles = [];
   const hazards = []; // 地面緩速池 / 魚線 / 音波環
   const tpRings = []; // 瞬移紅圈（隱藏大魔王有真假 3 個紅圈）
+  const clones = []; // 分身包夾（預警後朝玩家突進）
+  const minions = []; // 召喚小弟（緩慢追擊玩家）
   let boss = null;
 
   const shakeWave = new THREE.Mesh(
@@ -883,6 +885,10 @@
     projectiles.length = 0;
     hazards.forEach((h) => { scene.remove(h.mesh); if (h.ring) scene.remove(h.ring); });
     hazards.length = 0;
+    clones.forEach((c) => { scene.remove(c.sprite); if (c.ring) scene.remove(c.ring); });
+    clones.length = 0;
+    minions.forEach((m) => scene.remove(m.sprite));
+    minions.length = 0;
     clearTpRings();
     shakeWave.visible = false;
     UI.bossCallout.classList.add('hidden');
@@ -1315,6 +1321,7 @@
     }
     mesh.position.set(from.x, 1.35, from.z);
     scene.add(mesh);
+    speed *= 1.08; // 二階段整體彈速再提升
     const d = dir.clone().normalize();
     projectiles.push({
       kind, mesh, dir: d, speed, life, maxLife: life, bounce, boomerang,
@@ -1475,10 +1482,123 @@
     }
   }
 
+  // 第二招式（每位敵人專屬型態，讓打法真的不一樣）
+  const SECONDARY_ATTACK = {
+    hanger: 'clone', read_msg: 'clone', shadow_culprit: 'clone',
+    boba: 'spiral', tea_10cc: 'spiral', pineapple_bun: 'spiral',
+    lemon: 'bomb', pudding: 'bomb', hotpot: 'bomb',
+    architect: 'minion', spoiler: 'minion',
+  };
+  const SPIRAL_EMOJI = { boba: '🟤', tea_10cc: '🧴', pineapple_bun: '🍞' };
+  const BOMB_EMOJI = { lemon: '🍋', pudding: '🍮', hotpot: '🍲' };
+  const MINION_EMOJI = { architect: '📐', spoiler: '📚' };
+
+  function triggerCloneAttack() {
+    boss.action = 'clone';
+    boss.timer = 2.2;
+    boss.sprite.material.map = ENEMY_TEX.windup;
+    showBossCallout(T('calloutClone'));
+    sfx.teleportOut();
+    const count = currentEnemy.isHiddenBoss ? 4 : 3;
+    const baseAng = Math.random() * Math.PI * 2;
+    for (let i = 0; i < count; i++) {
+      const ang = baseAng + (i / count) * Math.PI * 2;
+      const x = THREE.MathUtils.clamp(treeGroup.position.x + Math.sin(ang) * 7.5, -ARENA_HALF + 1.5, ARENA_HALF - 1.5);
+      const z = THREE.MathUtils.clamp(treeGroup.position.z + Math.cos(ang) * 7.5, -ARENA_HALF + 1.5, ARENA_HALF - 1.5);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: ENEMY_TEX.idle, transparent: true, opacity: 0.72, color: 0x9db4ff }));
+      sp.scale.set(2.1, 2.65, 1);
+      sp.position.set(x, 1.5, z);
+      scene.add(sp);
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(0.7, 1.15, 28),
+        new THREE.MeshBasicMaterial({ color: 0x818cf8, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(x, 0.08, z);
+      scene.add(ring);
+      clones.push({ sprite: sp, ring, phase: 'windup', timer: 0.85 + i * 0.22, dir: new THREE.Vector3(), life: 3.2 });
+    }
+  }
+
+  function triggerSpiralAttack() {
+    boss.action = 'spiral';
+    boss.timer = 2.4;
+    boss.burstLeft = 15;
+    boss.subTimer = 0.1;
+    boss.sprite.material.map = ENEMY_TEX.spit;
+    showBossCallout(T('calloutSpiral'));
+  }
+
+  function fireSpiralBurst() {
+    boss.spinAngle += 0.52;
+    const emoji = SPIRAL_EMOJI[currentEnemy.id] || '✨';
+    for (let k = 0; k < 2; k++) {
+      const ang = boss.spinAngle + k * Math.PI;
+      spawnProjectile({ kind: 'spiral', emoji, from: boss.sprite.position, dir: new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), speed: 7.6, life: 3.6, scale: 0.85 });
+    }
+    sfx.nailShot();
+  }
+
+  function triggerBombAttack() {
+    boss.action = 'bomb';
+    boss.timer = 1.7;
+    boss.sprite.material.map = ENEMY_TEX.spit;
+    showBossCallout(T('calloutBomb'));
+    sfx.candleLaunch();
+    const vel = state.playerVel || { x: 0, z: 0 };
+    const cx = treeGroup.position.x + vel.x * 0.55;
+    const cz = treeGroup.position.z + vel.z * 0.55;
+    const emoji = BOMB_EMOJI[currentEnemy.id] || '💣';
+    [[0, 0], [-3.1, 1.4], [3.1, 1.4], [0, -3.4], [-2.2, -2.2]].forEach(([ox, oz], i) => {
+      const x = THREE.MathUtils.clamp(cx + ox, -ARENA_HALF + 1, ARENA_HALF - 1);
+      const z = THREE.MathUtils.clamp(cz + oz, -ARENA_HALF + 1, ARENA_HALF - 1);
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(1.55, 2.15, 32),
+        new THREE.MeshBasicMaterial({ color: 0xff3b30, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(x, 0.07, z);
+      scene.add(ring);
+      const mesh = new THREE.Sprite(new THREE.SpriteMaterial({ map: emojiTexture(emoji), transparent: true }));
+      mesh.scale.set(1.35, 1.35, 1);
+      mesh.position.set(x, 0.85, z);
+      scene.add(mesh);
+      hazards.push({ kind: 'bomb', mesh, ring, x, z, radius: 2.15, delay: 1.15 + i * 0.14, life: 3.0 });
+    });
+  }
+
+  function triggerMinionAttack() {
+    boss.action = 'minion';
+    boss.timer = 1.8;
+    boss.sprite.material.map = ENEMY_TEX.windup;
+    showBossCallout(T('calloutMinion'));
+    sfx.teleportOut();
+    const emoji = MINION_EMOJI[currentEnemy.id] || '👾';
+    for (let i = 0; i < 3; i++) {
+      const ang = (i / 3) * Math.PI * 2 + Math.random();
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: emojiTexture(emoji), transparent: true }));
+      sp.scale.set(1.5, 1.5, 1);
+      sp.position.set(
+        THREE.MathUtils.clamp(boss.sprite.position.x + Math.sin(ang) * 3.2, -ARENA_HALF + 1.5, ARENA_HALF - 1.5),
+        0.95,
+        THREE.MathUtils.clamp(boss.sprite.position.z + Math.cos(ang) * 3.2, -ARENA_HALF + 1.5, ARENA_HALF - 1.5)
+      );
+      scene.add(sp);
+      minions.push({ sprite: sp, life: 9.0, speed: 3.7 + Math.random() * 0.5, wobble: Math.random() * Math.PI * 2 });
+    }
+  }
+
   function pickNextBossAttack() {
-    // 專屬招牌招是主體（約 65%），蠟燭/五寸釘/瞬移只偶爾穿插
-    const weights = [['signature', 0.65], ['spit_nails', 0.13], ['candle_missiles', 0.12], ['teleport_hide', 0.10]]
-      .filter(([m]) => m !== boss.lastAttack);
+    // 專屬招是絕對主體：招牌招 78%＋專屬第二招 14%，共通招各壓到 3%
+    // 瞬移只留給黑影與已讀男（2%），其他敵人完全不用
+    const canTeleport = currentEnemy.isHiddenBoss || currentEnemy.id === 'read_msg';
+    const weights = [
+      ['signature', 0.78],
+      ['secondary', 0.14],
+      ['spit_nails', 0.03],
+      ['candle_missiles', 0.03],
+      ...(canTeleport ? [['teleport_hide', 0.02]] : []),
+    ].filter(([m]) => !(m === 'secondary' && boss.lastAttack === 'secondary'));
     const totalW = weights.reduce((sum, [, w]) => sum + w, 0);
     let roll = Math.random() * totalW;
     let chosen = weights[weights.length - 1][0];
@@ -1488,6 +1608,12 @@
 
     if (chosen === 'signature') {
       triggerSignatureAttack();
+    } else if (chosen === 'secondary') {
+      const kind = SECONDARY_ATTACK[currentEnemy.id] || 'clone';
+      if (kind === 'clone') triggerCloneAttack();
+      else if (kind === 'spiral') triggerSpiralAttack();
+      else if (kind === 'bomb') triggerBombAttack();
+      else triggerMinionAttack();
     } else if (chosen === 'spit_nails') {
       boss.action = 'spit_nails';
       boss.timer = 2.0;
@@ -1562,6 +1688,16 @@
       stunnedBoss = true;
     }
 
+    for (let i = clones.length - 1; i >= 0; i--) {
+      if (clones[i].sprite.position.distanceTo(treeGroup.position) < 6.2) {
+        scene.remove(clones[i].sprite); scene.remove(clones[i].ring); clones.splice(i, 1); cleared++;
+      }
+    }
+    for (let i = minions.length - 1; i >= 0; i--) {
+      if (minions[i].sprite.position.distanceTo(treeGroup.position) < 6.2) {
+        scene.remove(minions[i].sprite); minions.splice(i, 1); cleared++;
+      }
+    }
     if (stunnedBoss) showToast(T('toastStunBoss'));
     else if (cleared > 0) showToast(T('toastCleared', cleared));
     else showToast(T('toastShakeEmpty'));
@@ -1569,6 +1705,11 @@
 
   function updatePhase2(dt) {
     state.phase2Timer -= dt;
+    if (state.phase2Timer < 15 && !state.enrageShown) {
+      state.enrageShown = true;
+      showToast(T('toastEnrage'), true);
+      showBossCallout(T('toastEnrage'), 2.0);
+    }
     if (state.shakeCooldown > 0) state.shakeCooldown -= dt;
     if (state.phase2Timer <= 0) { endGame(true); return; }
 
@@ -1610,6 +1751,23 @@
             scene.remove(h.ring);
             h.life = 0;
           }
+        }
+      } else if (h.kind === 'bomb') {
+        h.delay -= dt;
+        const blink = h.delay < 0.45 ? (Math.sin(performance.now() * 0.09) > 0 ? 1 : 0.25) : 0.75;
+        h.ring.material.opacity = blink;
+        const pulse = 1 + Math.sin(performance.now() * 0.025) * 0.07;
+        h.ring.scale.set(pulse, pulse, 1);
+        h.mesh.position.y = 0.85 + Math.abs(Math.sin(performance.now() * 0.02)) * 0.18;
+        if (h.delay <= 0) {
+          spawnShockRing(h.x, h.z, 0xff6b00);
+          state.cameraShake = Math.max(state.cameraShake, 0.35);
+          sfx.teleportSlam();
+          if (Math.hypot(treeGroup.position.x - h.x, treeGroup.position.z - h.z) < h.radius) {
+            takeDamage(T('toastBombHit'));
+          }
+          scene.remove(h.ring);
+          h.life = 0;
         }
       } else if (h.kind === 'shockring') {
         h.radius += h.speed * dt;
@@ -1680,7 +1838,7 @@
 
       if (boss.action === 'chase') {
         boss.sprite.material.map = ENEMY_TEX.idle;
-        const chaseSpd = currentEnemy.isHiddenBoss ? 6.7 : 5.9;
+        const chaseSpd = (currentEnemy.isHiddenBoss ? 7.0 : 6.3) + (state.phase2Timer < 15 ? 0.45 : 0);
         if (dist > 0.1) {
           boss.sprite.position.x += (dx / dist) * chaseSpd * dt;
           boss.sprite.position.z += (dz / dist) * chaseSpd * dt;
@@ -1698,9 +1856,9 @@
         if (boss.burstLeft > 0 && boss.subTimer <= 0) {
           fireSignatureBurst();
           boss.burstLeft--;
-          boss.subTimer = currentEnemy.isHiddenBoss ? 0.2 : 0.42;
+          boss.subTimer = currentEnemy.isHiddenBoss ? 0.18 : 0.36;
         }
-        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 1.15; }
+        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = state.phase2Timer < 15 ? 0.55 : 0.8; }
       } else if (boss.action === 'spit_nails') {
         boss.sprite.position.y = 1.55 + Math.sin(performance.now() * 0.05) * 0.1;
         boss.subTimer -= dt;
@@ -1709,7 +1867,7 @@
           boss.burstLeft--;
           boss.subTimer = 0.42;
         }
-        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 1.15; }
+        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = state.phase2Timer < 15 ? 0.55 : 0.8; }
       } else if (boss.action === 'candle_missiles') {
         boss.sprite.position.y = 1.65 + Math.sin(performance.now() * 0.07) * 0.22;
         boss.subTimer -= dt;
@@ -1718,7 +1876,7 @@
           boss.burstLeft--;
           boss.subTimer = currentEnemy.isHiddenBoss ? 0.22 : 0.28;
         }
-        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 1.3; }
+        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 0.9; }
       } else if (boss.action === 'teleport_hide') {
         if (boss.timer > 0.45) {
           boss.tpTarget.lerp(new THREE.Vector3(treeGroup.position.x, 0, treeGroup.position.z), Math.min(1, dt * 6));
@@ -1742,9 +1900,73 @@
           boss.action = 'teleport_slam';
           boss.timer = 0.72;
         }
+      } else if (boss.action === 'spiral') {
+        boss.sprite.position.y = 1.6 + Math.sin(performance.now() * 0.08) * 0.16;
+        boss.subTimer -= dt;
+        if (boss.burstLeft > 0 && boss.subTimer <= 0) {
+          fireSpiralBurst();
+          boss.burstLeft--;
+          boss.subTimer = 0.13;
+        }
+        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = state.phase2Timer < 15 ? 0.55 : 0.8; }
+      } else if (boss.action === 'clone' || boss.action === 'bomb' || boss.action === 'minion') {
+        boss.sprite.position.y = 1.6 + Math.sin(performance.now() * 0.05) * 0.12;
+        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = state.phase2Timer < 15 ? 0.55 : 0.85; }
       } else if (boss.action === 'teleport_slam' || boss.action === 'stunned') {
-        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 1.1; }
+        if (boss.timer <= 0) { boss.action = 'chase'; boss.timer = 0.85; }
       }
+    }
+
+    // 分身更新：預警閃爍後鎖定玩家當下位置突進（可橫移閃開）
+    for (let i = clones.length - 1; i >= 0; i--) {
+      const c = clones[i];
+      c.life -= dt;
+      if (c.phase === 'windup') {
+        c.timer -= dt;
+        c.sprite.material.opacity = Math.sin(performance.now() * 0.04) > 0 ? 0.85 : 0.35;
+        const pulse = 1 + Math.sin(performance.now() * 0.03) * 0.18;
+        c.ring.scale.set(pulse, pulse, 1);
+        if (c.timer <= 0) {
+          c.phase = 'dash';
+          c.dir.set(treeGroup.position.x - c.sprite.position.x, 0, treeGroup.position.z - c.sprite.position.z).normalize();
+          scene.remove(c.ring);
+          sfx.candleLaunch();
+        }
+      } else {
+        c.sprite.material.opacity = 0.8;
+        c.sprite.position.addScaledVector(c.dir, 11.5 * dt);
+        c.sprite.position.y = 1.5 + Math.abs(Math.sin(performance.now() * 0.03)) * 0.15;
+        if (Math.hypot(c.sprite.position.x - treeGroup.position.x, c.sprite.position.z - treeGroup.position.z) < 1.15) {
+          takeDamage(T('toastCloneHit'));
+          c.life = 0;
+        }
+      }
+      if (c.life <= 0 || Math.abs(c.sprite.position.x) > ARENA_HALF || Math.abs(c.sprite.position.z) > ARENA_HALF) {
+        scene.remove(c.sprite);
+        if (c.ring) scene.remove(c.ring);
+        clones.splice(i, 1);
+      }
+    }
+
+    // 召喚小弟更新：緩慢追擊，碰到就啃一口後消失（搖樹冠可震散）
+    for (let i = minions.length - 1; i >= 0; i--) {
+      const m = minions[i];
+      m.life -= dt;
+      m.wobble += dt * 6;
+      const mdx = treeGroup.position.x - m.sprite.position.x;
+      const mdz = treeGroup.position.z - m.sprite.position.z;
+      const md = Math.hypot(mdx, mdz);
+      if (md > 0.1) {
+        m.sprite.position.x += (mdx / md) * m.speed * dt + Math.sin(m.wobble) * 0.9 * dt;
+        m.sprite.position.z += (mdz / md) * m.speed * dt + Math.cos(m.wobble) * 0.9 * dt;
+      }
+      m.sprite.position.y = 0.95 + Math.abs(Math.sin(m.wobble * 1.6)) * 0.25;
+      m.sprite.material.rotation = Math.sin(m.wobble) * 0.25;
+      if (md < 1.15) {
+        takeDamage(T('toastMinionHit'));
+        m.life = 0;
+      }
+      if (m.life <= 0) { scene.remove(m.sprite); minions.splice(i, 1); }
     }
 
     // 飛彈更新
@@ -2245,6 +2467,11 @@
       signature: () => { if (boss) triggerSignatureAttack(); },
       projectiles: () => projectiles.map((p) => p.kind),
       hazards: () => hazards.map((h) => h.kind),
+      clones: () => clones.length,
+      minions: () => minions.length,
+      bossAction: () => (boss ? boss.action : null),
+      pickAttack: () => { if (boss) pickNextBossAttack(); return boss ? boss.action : null; },
+      secondary: () => { if (!boss) return null; const k = SECONDARY_ATTACK[currentEnemy.id]; if (k === 'clone') triggerCloneAttack(); else if (k === 'spiral') triggerSpiralAttack(); else if (k === 'bomb') triggerBombAttack(); else triggerMinionAttack(); return k; },
       setHp: (v) => { state.hp = v; state.invuln = 0; },
       shareUrls, togglePause, isPaused: () => paused,
     };
