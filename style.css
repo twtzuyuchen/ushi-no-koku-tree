@@ -112,7 +112,23 @@ body {
 }
 
 .intro-card {
-  max-width: 660px;
+  width: min(920px, 94vw);
+  max-width: 920px;
+  max-height: 94vh;
+  overflow-y: auto;
+  padding: clamp(24px, 4vh, 44px) clamp(28px, 4vw, 52px);
+}
+
+.intro-card .tag {
+  font-size: 17px;
+  padding: 8px 20px;
+  margin-bottom: 18px;
+}
+
+.intro-card .primary-btn {
+  padding: 17px 52px;
+  font-size: clamp(20px, 3vh, 27px);
+  border-radius: 12px;
 }
 
 .intro-card.boss-intro {
@@ -124,13 +140,13 @@ body {
 .intro-body {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 30px;
   text-align: left;
-  margin: 12px 0 20px;
+  margin: 16px 0 28px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
-  padding: 14px 18px;
+  padding: 24px 30px;
 }
 
 #intro-portrait {
@@ -141,7 +157,7 @@ body {
 }
 
 .intro-text h2 {
-  font-size: 26px;
+  font-size: clamp(30px, 4.5vh, 42px);
   font-weight: 900;
   color: #ffd166;
   margin-bottom: 8px;
@@ -152,8 +168,8 @@ body {
 }
 
 .motive-quote {
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: clamp(19px, 2.8vh, 24px);
+  line-height: 1.6;
   color: #fff;
   font-weight: 700;
   margin-bottom: 10px;
@@ -161,12 +177,13 @@ body {
 
 .move-tag {
   display: inline-block;
-  font-size: 13px;
+  font-size: clamp(15px, 2.2vh, 19px);
+  line-height: 1.55;
   color: #93c5fd;
   background: rgba(59, 130, 246, 0.16);
   border: 1px solid rgba(147, 197, 253, 0.35);
-  padding: 4px 10px;
-  border-radius: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
 }
 
 #hp-hearts {
