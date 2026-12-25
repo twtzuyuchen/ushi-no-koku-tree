@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>丑時神木大逃亡 — Ushi-no-Koku Tree Escape</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-wrapper">
+    <div id="canvas-container"></div>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-box">
+          <div class="hud-label">樹皮耐久度 (HP)</div>
+          <div id="hp-hearts">🪵🪵🪵🪵🪵</div>
+          <div id="streak-hud" class="hud-sub">無傷連勝：0 / 3</div>
+        </div>
+
+        <div class="hud-box center-box">
+          <div id="phase-badge">第一階段：裝作正常的樹</div>
+          <div id="clock-display">02:00 AM</div>
+          <div id="enemy-name-hud" class="hud-sub"></div>
+        </div>
+
+        <div class="hud-box right-box">
+          <div class="hud-label" id="meter-label">忍耐極限（拔根量表）</div>
+          <div class="bar-bg">
+            <div id="meter-fill"></div>
+          </div>
+          <div id="score-text">化解詛咒：0</div>
+        </div>
+      </div>
+
+      <!-- Phase 1 Foreground Tree Waist / Shimenawa Rope (第一人稱扭腰前景) -->
+      <div id="fg-tree-waist" class="hidden">
+        <div class="fg-branch branch-left"></div>
+        <div class="fg-branch branch-right"></div>
+        <div class="fg-rope-bar">
+          <span class="shide">⚡</span>
+          <span class="shide">⚡</span>
+          <span class="shide">⚡</span>
+        </div>
+        <div id="waist-pop" class="hidden">扭～♪</div>
+      </div>
+
+      <!-- Phase 1 Foreground Straw Doll (手繪動漫質感草人＋寒光五寸釘) -->
+      <div id="fg-doll" class="hidden">
+        <canvas id="fg-doll-canvas" width="140" height="190"></canvas>
+        <div class="fg-doll-label">草人貼上！</div>
+      </div>
+
+      <!-- Phase 1 Dodge Prompt -->
+      <div id="dodge-prompt" class="hidden"></div>
+
+      <!-- Floating Toast -->
+      <div id="toast-area"></div>
+
+      <!-- Phase 2 Boss Attack Callout -->
+      <div id="boss-callout" class="hidden"></div>
+
+      <!-- Phase 2 Shrine Minimap (大型神社境內小地圖) -->
+      <canvas id="minimap" width="128" height="128" class="hidden"></canvas>
+
+      <!-- Phase 2 Skill Bar -->
+      <div id="skill-bar" class="hidden">
+        <div class="skill-pill" id="skill-shake">
+          <span class="key-cap">SPACE</span> 搖晃樹冠（掃飛鋼釘＆吹熄蠟燭飛彈） <span id="shake-cd">就緒</span>
+        </div>
+        <div class="tip-pill">🔥 1v1 宿命對決：閃過所有白爛招式撐到 03:00 天亮！</div>
+      </div>
+    </div>
+
+    <!-- Dramatic Transition Banner -->
+    <div id="unroot-banner" class="hidden">
+      <div class="banner-sub">忍耐到達極限…</div>
+      <div class="banner-main">夠了！！老子不演了！！</div>
+      <div class="banner-action">【 拔 根 逃 亡 】</div>
+    </div>
+
+    <!-- Pre-Battle Suspect Motive Intro Overlay -->
+    <div id="intro-screen" class="overlay hidden">
+      <div class="title-card intro-card" id="intro-card">
+        <div id="intro-badge" class="tag">今晚的參拜者</div>
+        <div class="intro-body">
+          <canvas id="intro-portrait" width="160" height="200"></canvas>
+          <div class="intro-text">
+            <h2 id="intro-name">丟衣架復仇者</h2>
+            <p id="intro-motive" class="motive-quote">「我只是沒把衣架收好，他竟然對我翻白眼！！」</p>
+            <div id="intro-move" class="move-tag">招牌白爛招：【衣架迴力鏢】</div>
+          </div>
+        </div>
+        <button id="btn-intro-go" class="primary-btn">開始應戰！(Enter / 空白鍵)</button>
+      </div>
+    </div>
+
+    <!-- Title Overlay -->
+    <div id="title-screen" class="overlay">
+      <button id="btn-lang" class="lang-btn">🌐 日本語に切替</button>
+      <div class="title-card">
+        <div id="title-tag" class="tag">itch.io HTML5 3D 原型（10 種隨機怨念敵人＋隱藏大魔王）</div>
+        <h1 id="title-main">丑時神木大逃亡</h1>
+        <p id="title-sub" class="subtitle">半夜兩點睡得好好的，又有人抱著鼻屎大的理由來釘我？！</p>
+        <div id="title-streak" class="streak-banner">🔥 目前無傷連勝：0 / 3（連勝 3 次引出隱藏大魔王！）</div>
+
+        <div class="phase-preview">
+          <div class="phase-item">
+            <strong id="p1-title">第一階段（第一人稱）</strong>
+            <span id="p1-desc">按 <kbd>A</kbd>/<kbd>D</kbd> 或 <kbd>←</kbd>/<kbd>→</kbd> 扭腰閃避五寸釘，集滿忍耐值！</span>
+          </div>
+          <div class="phase-item">
+            <strong id="p2-title">第二階段（第三人稱 1v1 Boss 戰）</strong>
+            <span id="p2-desc">拔根用 <kbd>WASD</kbd> 狂奔！閃避嘴噴鋼釘、甩頭蠟燭飛彈與瞬移重鎚，撐到 03:00！</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-start" class="primary-btn">開始午夜求生</button>
+          <button id="btn-gallery-title" class="secondary-btn">結局圖鑑 (<span id="gallery-count-title">0</span>/35)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- End Overlay (含專屬搞笑圖卡) -->
+    <div id="end-screen" class="overlay hidden">
+      <div class="title-card end-card">
+        <div id="end-badge" class="tag">結算</div>
+        <h1 id="end-title">凌晨 03:00 — 平安天亮！</h1>
+        <canvas id="ending-card-canvas" width="460" height="215"></canvas>
+        <p id="end-desc" class="subtitle"></p>
+        <div id="end-stats" class="stats-grid"></div>
+        <div class="btn-row">
+          <button id="btn-restart" class="primary-btn">再來一晚</button>
+          <button id="btn-gallery-end" class="secondary-btn">結局圖鑑 (<span id="gallery-count-end">0</span>/35)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ending Gallery Modal (35 種結局圖鑑) -->
+    <div id="gallery-screen" class="overlay hidden">
+      <div class="title-card gallery-card">
+        <div class="gallery-header">
+          <div>
+            <div class="tag">結局收集圖鑑</div>
+            <h2>已解鎖：<span id="gallery-progress">0 / 35</span></h2>
+          </div>
+          <button id="btn-gallery-close" class="secondary-btn">關閉</button>
+        </div>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js CDN (打包上架 itch.io 時可改成本地 three.min.js) -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="i18n.js"></script>
+  <script src="textures_3d.js"></script>
+  <script src="enemies_art.js"></script>
+  <script src="endings.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
