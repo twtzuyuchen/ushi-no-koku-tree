@@ -105,11 +105,13 @@
   function getAllEndingsList() {
     const i18n = window.UshiI18n;
     const loc = (e) => (i18n ? i18n.localizeEnding(e) : e);
-    const isJa = i18n && i18n.getLang() === 'ja';
+    const lang = i18n ? i18n.getLang() : 'zh';
+    const anyEnemy = { ja: 'どの参拝者でも（男女版あり）', en: 'Any worshipper (male/female art)', zh: '任一參拜者（男女版圖）' }[lang];
+    const bossEnemy = { ja: '【隠しボス】犯人の黒影', en: '[Hidden Boss] The Shadow Culprit', zh: '隱藏大魔王・犯人黑影' }[lang];
 
     const list = [
-      { ...loc(NORMAL_ENDINGS.regular), enemyName: isJa ? 'どの参拝者でも（男女版あり）' : '任一參拜者（男女版圖）' },
-      { ...loc(NORMAL_ENDINGS.boss), enemyName: isJa ? '【隠しボス】犯人の黒影' : '隱藏大魔王・犯人黑影' },
+      { ...loc(NORMAL_ENDINGS.regular), enemyName: anyEnemy },
+      { ...loc(NORMAL_ENDINGS.boss), enemyName: bossEnemy },
     ];
     const nameMapZh = {
       hanger: '丟衣架復仇者',

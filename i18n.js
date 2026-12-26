@@ -2,7 +2,8 @@
   'use strict';
 
   const LANG_KEY = 'ushi_game_lang_v1';
-  let currentLang = localStorage.getItem(LANG_KEY) || (navigator.language && navigator.language.toLowerCase().startsWith('ja') ? 'ja' : 'zh');
+  const navLang = (navigator.language || '').toLowerCase();
+  let currentLang = localStorage.getItem(LANG_KEY) || (navLang.startsWith('ja') ? 'ja' : navLang.startsWith('zh') ? 'zh' : 'en');
 
   const UI_TEXT = {
     zh: {
@@ -281,7 +282,146 @@
       btnResume: 'ゲームに戻る',
       btnPauseRestart: 'もう一晩やり直す',
       btnPauseTitle: 'タイトルに戻る',
-      langBtn: '🌐 切換繁體中文',
+      langBtn: '🌐 English',
+    },
+    en: {
+      pageTitle: 'Ushi no Koku: You Are the Tree',
+      titleTag: 'itch.io HTML5 3D prototype (10 petty-grudge enemies + hidden boss)',
+      gameTitle: 'Ushi no Koku: You Are the Tree',
+      gameSubtitle: "It's 2 AM. I was sleeping fine. Then someone showed up with a grudge the size of a booger — and a hammer?!",
+      moveDesc: 'Move left/right with <kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd>. Use <kbd>WASD</kbd> to run.',
+      btnRecords: 'Records',
+      recordsTag: 'Records',
+      recordsTitle: 'Your Midnight Record',
+      recPlays: 'Nights played', recWins: 'Wins', recLosses: 'Losses', recWinRate: 'Win rate',
+      recPerfects: 'No-damage clears', recStreakNow: 'Current streak', recStreakBest: 'Best streak', recBossPending: '⚠️ Someone is watching from the dark… he is next',
+      recBossWins: 'Hidden boss defeated', recEndings: 'Endings collected', recLast: 'Last night',
+      recNone: 'No record yet', recWin: 'Win', recLoss: 'Loss',
+      btnStart: 'Start Surviving the Night',
+      btnRestart: 'One More Night',
+      btnGallery: (n) => `Ending Gallery (${n}/35)`,
+      btnClose: 'Close',
+      galleryTag: 'Ending Collection',
+      galleryUnlocked: (n, total) => `Unlocked: ${n} / ${total}`,
+      lockedLabel: 'Not unlocked yet',
+      hpLabel: 'Bark HP',
+      streakNormal: (n, p) => `Streak: ${n} / 5 (no-damage ${p})`,
+      streakShort: (n, p) => `${n} / 5 (no-dmg ${p})`,
+      streakBossHud: '⚠️ Someone is watching from the dark… he is next!',
+      streakTitleNormal: (n, p) => `🔥 Streak: ${n} / 5 (no-damage ${p} — win 5 in a row with 1 no-damage clear to lure out the hidden boss!)`,
+      streakTitleBoss: '⚠️ Streak complete!! Next night: [Hidden Boss — The Shadow Culprit]!!',
+      enemyPrefix: (name) => `Opponent: ${name}`,
+      phase1Badge: 'Phase 1: First-person (pretending to be a normal tree)',
+      phase2Badge: 'Phase 2: 1v1 Shrineyard Showdown!',
+      phase2BossBadge: '⚠️ Hidden Boss — The Shadow Culprit!',
+      meterP1: (d, t) => `Patience limit (${d}/${t})`,
+      meterP2: 'Until the police arrive (03:00)',
+      scoreText: (d, b) => `Dodges ${d} | Petty attacks survived ${b}`,
+      fgDollLabel: 'Straw doll on!',
+      waistPop: 'wiggle~♪',
+      skillShakeLabel: 'Shake canopy (sweeps nails & candle missiles)',
+      skillReady: 'Ready!',
+      tipP2: '🔥 1v1 showdown: dodge every petty attack and last until 03:00, when the police show up!',
+      unrootSub: 'Patience: zero…',
+      unrootMain: "THAT'S IT!! NO MORE MR. NICE TREE!!",
+      unrootAction: '[ UPROOT AND RUN ]',
+      introBadgeNormal: (n, p) => `Tonight's random worshipper (streak ${n}/5 · no-damage ${p})`,
+      introBadgeBoss: '⚠️ 5-win streak + no-damage clear! The hidden boss descends!',
+      introMovePrefix: (name, desc) => `Signature petty move: ${name} (${desc})`,
+      btnIntroGo: "Bring it on! (Enter / Space)",
+      p1PrepareLeft: 'Doll on the left… watch for the fake-out!',
+      p1PrepareRight: 'Doll on the right… watch for the fake-out!',
+      p1StrikeLeft: '⚡ Here it comes! Press D / → to dodge right!',
+      p1StrikeRight: '⚡ Here it comes! Press A / ← to dodge left!',
+      p1FakeHold: "😏 Psych! Not swinging~ (don't move!)",
+      p1SwitchLeft: '🔄 It was the left all along! Press D / → to dodge right!',
+      p1SwitchRight: '🔄 It was the right all along! Press A / ← to dodge left!',
+      toastTooEarly: 'Too soon! Wait for the swing, then dodge!',
+      toastPerfectDodge: 'Perfect dodge! The hammer hit nothing but air!',
+      toastSawFake: 'Fake-out read like a book! Standing still +1!',
+      toastBaitedFake: 'You fell for the fake-out!! Walked right into it!',
+      toastWrongSide: 'Wrong way! You dodged INTO the nail!',
+      toastTooSlow: 'Too slow! Nail, meet trunk!',
+      toastP1Start: (name) => `${name} is closing in! Dodge the instant they swing!`,
+      toastP2Start: (name) => `${name}: "The tree grew legs and ran?! Fine — no more holding back!!"`,
+      toastSpoilerShout: '"The butler did it!!!"',
+      toastStunBoss: 'Pinecone crit! Worshipper stunned for 2 seconds!',
+      toastCleared: (n) => `Canopy gust! Swept away ${n} petty projectiles!`,
+      toastShakeEmpty: 'Canopy shake!',
+      toastTripwire: "Tripped on the culprit's locked-room fishing line!!",
+      toastShockring: 'Spoiler shockwave! Leaves everywhere!!',
+      toastMeleeHit: 'Point-blank hammer to the trunk!',
+      toastTpHit: 'Teleport hammer connects! That one hurt!',
+      toastTpDodge: 'Phew! Nearly teleported into splinters!',
+      toastProjHit: (name) => `Hit by ${name}'s petty attack!!`,
+      calloutSpit: '[Secret Technique: Mouthful-of-Nails Machine Gun!]',
+      calloutCandle: '[Secret Technique: Head-Candle Homing Missiles!]',
+      calloutCandleBoss: '[Ultimate: Nine-Candle Full Barrage!!]',
+      calloutTp: '[Secret Technique: Witching-Hour Teleport Hammer!!]',
+      calloutTpBoss: '[Shadow Clones: Real-and-Fake Red Ring Teleport!!]',
+      calloutShadowSig: '[Locked-Room Line + 360° Nail Gatling!!]',
+      calloutClone: '[Clone Pincer Ambush!!]',
+      calloutSpiral: '[Spiral Barrage — Surrounded!!]',
+      calloutBomb: '[Delayed Explosion — RUN!!]',
+      calloutMinion: '[Minion Summon — Human Wave!!]',
+      toastCloneHit: 'A clone blindsided you from the dead angle!!',
+      toastBombHit: 'Delayed explosion, dead center!!',
+      toastMinionHit: 'A summoned minion is gnawing your bark!!',
+      toastEnrage: "⚠️ Almost 3 AM! The worshipper is panicking — attacks speed up!!",
+      tierLabels: ['Felled in Phase 1', 'Felled early in Phase 2', 'Felled just before 3 AM'],
+      perfectBonus: (n) => ` (✨ Flawless! Streak ${n}/5)`,
+      statOpponent: "Tonight's opponent",
+      statHp: 'Bark HP left',
+      statStreak: 'Current streak',
+      statCode: 'Ending code',
+      statEnemy: 'Enemy',
+      statPreview: 'Preview',
+      statPreviewSub: 'Does not affect your save',
+
+      defeat_hanger: "Hehehe… finally caught you! Now put the hangers away!!",
+      defeat_lemon: 'Hehehe… gotcha! This time the lemon goes on EVERYTHING!!',
+      defeat_architect: 'Hehehe… gotcha. First, let me make you symmetrical.',
+      defeat_read_msg: 'Hehehe… gotcha! No more leaving me on read!!',
+      defeat_tea_10cc: 'Hehehe… gotcha! Now wash that empty bottle!!',
+      defeat_spoiler: 'Hehehe… gotcha! Spoiler alert: you are done.',
+      defeat_boba: 'Hehehe… the last pearl, finally slurped!!',
+      defeat_pudding: 'Hehehe… gotcha! Peel that lid ALL the way off!!',
+      defeat_pineapple_bun: 'Hehehe… gotcha! The last bun is MINE!!',
+      defeat_hotpot: 'Hehehe… gotcha! Cilantro, mixed veg, taro — ALL IN THE POT!!',
+      defeat_shadow_culprit: "Hehehe… finally caught you. There's always one truth… kidding, I'm the culprit.",
+      winTransitionLine: "Woo-wee, woo-wee — the police! Too much noise, too much racket… phew, I survived.",
+      omenName: '???',
+      omenLine: '…Someone is watching from the dark. Tomorrow night, he comes himself.',
+      galleryTapHint: 'Tap to enlarge',
+      galleryLockedHint: '🔒 Locked. Survive that night first!',
+      winTransitionName: 'Sacred Tree',
+      transitionSkip: 'Click or press any key to skip',
+
+      shareLabel: 'Share ending:',
+      shareCopy: 'Copy text',
+      shareDownload: 'Save ending card',
+      shareText: (d) => [
+        `🌲 Ushi no Koku: You Are the Tree — ${d.won ? 'I survived until the police showed up!' : 'I got caught…'}`,
+        `🏆 Ending ${d.code} ${d.title}`,
+        `👹 Tonight's opponent: ${d.enemyName}`,
+        `🪵 Bark HP left: ${d.hp} / ${d.maxHp}${d.perfect ? ' (flawless ✨)' : ''}`,
+        `🔥 Streak ${d.wins} / 5 (no-damage ${d.perfects}) | 📖 Endings ${d.gallery} / ${d.galleryTotal}`,
+        'Nailed to a sacred tree at 2 AM over the pettiest grudge ever — can you last until the police arrive?',
+        '#UshiNoKoku #YouAreTheTree',
+      ].join('\n'),
+      shareTextShort: (d) => `🌲 Ushi no Koku: You Are the Tree — ${d.won ? 'survived till the police came!' : 'got caught…'} Ending ${d.code} ${d.title} | vs ${d.enemyName} | Bark ${d.hp}/${d.maxHp}${d.perfect ? ' flawless✨' : ''} | Endings ${d.gallery}/${d.galleryTotal} Can you survive the night? #UshiNoKoku`,
+      shareCopied: 'Share text + link copied!',
+      shareIgCopied: 'Ending card saved and text copied! Attach the image on Instagram 📸',
+      shareDownloaded: 'Ending card image saved — attach it when you share!',
+      shareAttachHint: 'Share page opened. Want the ending card attached? Save it first, then add it manually 📸',
+      shareCardChallenge: 'Can you last until the police arrive?',
+
+      pauseTitle: 'Paused',
+      pauseSub: 'The sacred tree catches its breath… (Esc / P to resume)',
+      btnResume: 'Resume',
+      btnPauseRestart: 'Restart the night',
+      btnPauseTitle: 'Back to title',
+      langBtn: '🌐 繁體中文',
     },
   };
 
@@ -354,6 +494,76 @@
     },
   };
 
+
+  const ENEMIES_EN = {
+    hanger: {
+      name: 'Hanger Auntie',
+      motive: '"I forgot to put ONE hanger away and he rolled his eyes at me!!"',
+      moveName: '[Boomerang Hangers] + [Clone Pincer]',
+      moveDesc: 'Hangers that boomerang back at your blind side + clones ambushing from dead angles',
+    },
+    lemon: {
+      name: 'Karaage Lemon Fundamentalist',
+      motive: '"He squeezed lemon over the WHOLE plate of fried chicken without asking… I wanted the first bite plain!!"',
+      moveName: '[Runaway Lemon Acid] + [Delayed Lemon Bomb]',
+      moveDesc: 'Arcing lemons that leave acid puddles + a delayed explosion on landing',
+    },
+    architect: {
+      name: 'Symmetry-Obsessed Architect',
+      motive: '"Architecture must be symmetrical! And the client asked for an irregular ba-wan (giant meatball) shape!"',
+      moveName: '[Perfectly Symmetrical Brick Rain] + [Blueprint Minions]',
+      moveDesc: 'Symmetrical falling bricks + minions that chase you and gnaw your bark',
+    },
+    read_msg: {
+      name: 'Left-on-Read Guy',
+      motive: '"I sent him \'u up?\' and he left me on read for THREE WHOLE MINUTES before replying \'what\'s up\'! Cheating scum!"',
+      moveName: '[Message Spam Barrage] + [Clone Pincer]',
+      moveDesc: 'Homing phone spam + clones closing in from all sides (teleports too)',
+    },
+    tea_10cc: {
+      name: 'Last-Sip Roommate',
+      motive: '"My roommate always leaves one last sip of barley tea and puts the bottle back in the fridge — just to dodge washing it!!!"',
+      moveName: '[Last-Sip Slip Puddle] + [Spiral Bottle Barrage]',
+      moveDesc: 'Wiggling empty bottles + slip puddles + an all-direction spiral barrage',
+    },
+    spoiler: {
+      name: 'Spoiled Mystery Bookworm',
+      motive: '"I was on page 12 when he glanced over and said: \'Oh, the butler did it in this one!\'"',
+      moveName: '[Spoiler Shockwave] + [Book Minions]',
+      moveDesc: 'Shockwave rings + hurled mystery novels + book minions in pursuit',
+    },
+    boba: {
+      name: 'Last Boba Pearl Spirit',
+      motive: '"I slurped for fifteen minutes and the last pearl stayed stuck at the bottom. The clerk definitely cursed me!"',
+      moveName: '[Straw Pearl Machine Gun] + [Spiral Pearl Barrage]',
+      moveDesc: 'Ricocheting pearl rapid-fire + an all-direction spiral barrage',
+    },
+    pudding: {
+      name: 'Pudding-Lid Perfectionist',
+      motive: '"He peeled the pudding lid into a triangle and left half of it stuck to the rim. I stared at that plastic flap all night!!"',
+      moveName: '[Caramel Slime Seal] + [Delayed Pudding Bomb]',
+      moveDesc: 'Puddings that spread caramel bogs + a delayed explosion on landing',
+    },
+    pineapple_bun: {
+      name: 'Last Pineapple Bun Early Bird',
+      motive: '"I queued forty minutes! Then the guy in front bought the last three pineapple buns (crispy-top buns, no pineapple) and SMILED at me!!"',
+      moveName: '[Crust Crumb Storm] + [Spiral Bun Barrage]',
+      moveDesc: 'Raining pineapple buns + scattered crust crumbs + an all-direction spiral barrage',
+    },
+    hotpot: {
+      name: 'Hotpot Purist',
+      motive: '"He dumped cilantro, mixed veg (peas, carrots, corn) AND taro into the hotpot — the three forbidden toppings!!"',
+      moveName: '[Forbidden Trio Soup Cannon] + [Delayed Hotpot Bomb]',
+      moveDesc: 'Hurled forbidden toppings + a delayed explosion on landing',
+    },
+    shadow_culprit: {
+      name: '[Hidden Boss] The Shadow Culprit',
+      motive: '"I don\'t even have a grudge… my omikuji fortune said \'small luck\' instead of \'great luck\', so I decided to nail this sacred tree! Then you grew legs and ran? Embarrassing!"',
+      moveName: '[Locked-Room Line] + [Clone Pincer] + [Fake Red Ring Teleport] + [360° Nail Spray]',
+      moveDesc: 'The classic all-black detective-manga culprit — now with clone pincers!',
+    },
+  };
+
   const ENDINGS_JA = {
     win_police: {
       badge: 'ノーマルGOODエンド（騒ぎすぎて警察沙汰）',
@@ -400,17 +610,65 @@
     shadow_culprit_2: { title: '《大吉イカサマ共犯木》', desc: '警察が来る直前に捕まり、毎朝おみくじ箱から「大吉」以外を全部隠す共犯者にされてしまった。' },
   };
 
+
+  const ENDINGS_EN = {
+    win_police: {
+      badge: 'Normal GOOD ending (too much noise — police called)',
+      title: '"Sirens at 3 AM"',
+      desc: 'An hour of racket woke the whole street. A patrol officer shines his flashlight: "Chasing a heritage sacred tree with a nail at 2 AM? Property damage and disturbing the peace — you are coming with me!" The tree quietly roots itself back into the soil and plays innocent.',
+    },
+    win_police_boss: {
+      badge: 'Hidden TRUE ending (shadow defeated)',
+      title: '"Shadow Arrested — One Truth Prevails"',
+      desc: 'A whole squad surrounds the shrine and hauls the all-black culprit into the patrol car (still wailing "It was just small luck!"). The sacred tree shakes its leaves, cool as ever, fame declined.',
+    },
+    hanger_0: { title: '"Mobile Laundry Rack"', desc: 'No time to uproot: 300 plastic hangers nailed all over you. Next morning the priest dries his robes on your branches.' },
+    hanger_1: { title: '"Boomerang Offering-Box Dive"', desc: 'A returning hanger hooks your canopy mid-escape. One aerial flip later, you are wedged headfirst in the offering box.' },
+    hanger_2: { title: '"Organization-Freak Specimen"', desc: 'Caught and forced to fold every leaf by color into neat little squares. Sacred-tree dignity: zero.' },
+    lemon_0: { title: '"Lemon-Marinated Sacred Tree"', desc: 'Three liters of fresh lemon juice squeezed over you on the spot. Every stray dog in town now licks your bark at night.' },
+    lemon_1: { title: '"Crispy Fried Burdock"', desc: 'You slip on acid into his portable fryer. Your roots come out battered: limited-edition crispy.' },
+    lemon_2: { title: '"Izakaya Signboard Tree"', desc: 'Confirmed lemon-free, you are hauled to an izakaya entrance and hung with a sign: "We NEVER squeeze lemon unasked."' },
+    architect_0: { title: '"Forced Buzz Cut"', desc: 'Out comes the chainsaw to trim your three extra leaves. You are now a perfect geometric cube bonsai.' },
+    architect_1: { title: '"Spirit-Level Seal"', desc: 'Measured: your root-legs differ in length. A spirit level and shoe lifts are forcibly installed. You cannot move.' },
+    architect_2: { title: '"Irregular Ba-Wan Museum"', desc: 'Your panicked escape sparks sudden inspiration. You are set in a concrete mold as the foundation of an irregular meatball-shaped museum.' },
+    read_msg_0: { title: '"Sticky-Note Message Tree"', desc: 'Three hundred "u up?" sticky notes nailed to your trunk. Even passing crows feel the pressure and keep flying.' },
+    read_msg_1: { title: '"24/7 Customer-Service Tree"', desc: 'Pinned under a giant "Read" bubble. You must nod "I\'m here" every 10 seconds just to breathe.' },
+    read_msg_2: { title: '"Threads Callout Star"', desc: 'Your exhausted escape is filmed and posted: "This tree left me on read for three minutes too!" Social death overnight.' },
+    tea_10cc_0: { title: '"Empty-Bottle Wind Chime"', desc: 'Fifty barley-tea bottles with 10cc left, nailed all over you. Every breeze plays a plastic-bottle symphony.' },
+    tea_10cc_1: { title: '"Slide Into the Convenience Store"', desc: 'You hit the last sip, slide clean out of the torii gate, and end up wedged in the drinks fridge down the hill.' },
+    tea_10cc_2: { title: '"Lifetime Bottle Washer"', desc: 'Dragged back to his apartment and handed a year of empty bottles. Wash them all, then you may return to the shrine.' },
+    spoiler_0: { title: '"Spoiler Signpost"', desc: 'The culprits of 100 classic mystery novels carved into your trunk. No tourist dares come near you now.' },
+    spoiler_1: { title: '"Hardcover Pressed Specimen"', desc: 'Knocked out by a complete hardcover mystery set. You wake up pressed between the pages as a plant specimen.' },
+    spoiler_2: { title: '"Forced 1,200-Page Book Club"', desc: 'Tied up and spoiled from page 1 to the finale. Your bark cracks all over by the end.' },
+    boba_0: { title: '"Giant Sugar-Apple Tree"', desc: 'Bouncy pearls dent you all over. Next morning, worshippers think the shrine switched to growing giant sugar apples.' },
+    boba_1: { title: '"Sealed at the Bottom of the Cup"', desc: 'Stuffed into the bottom of an extra-large bubble-tea cup. Like the last pearl, you are never getting out.' },
+    boba_2: { title: '"Sacred-Tree Brown Sugar Boba"', desc: 'Unable to slurp the pearl, he snaps, dices you up, and boils you in brown sugar. Tomorrow: limited-edition topping.' },
+    pudding_0: { title: '"Half-Peeled Bark Torment"', desc: 'Your bark is deliberately peeled halfway into a triangle. You stare at it, spiral, and faint from sheer irritation.' },
+    pudding_1: { title: '"Caramel Sacred-Tree Amber"', desc: 'You set solid in a caramel pool. Three million years later, archaeologists dig up a "prehistoric pudding-flavored sacred tree."' },
+    pudding_2: { title: '"Upside-Down Giant Pudding"', desc: 'A giant pudding cup is flipped over you. Next morning the priest lifts it to find a wobbly, caramel-scented tree.' },
+    pineapple_bun_0: { title: '"Pigeon Buffet"', desc: 'Coated in crispy crust crumbs, you are mistaken for a giant bun by the dawn pigeon army and pecked down to a toothpick.' },
+    pineapple_bun_1: { title: '"Proofing-Box Colossus"', desc: 'Stuffed in a portable proofing box, you swell to double size — a "pineapple-bun sacred tree" wedged in the torii gate.' },
+    pineapple_bun_2: { title: '"Bakery Queue Placeholder Tree"', desc: 'You are so good at standing still that he plants you first in line at the bakery, to snag the last three buns every morning.' },
+    hotpot_0: { title: '"Heretical Hotpot Topping"', desc: 'Cilantro in your canopy, mixed veg in your trunk, taro paste on your roots. Even passing evil spirits shake their heads and detour.' },
+    hotpot_1: { title: '"Boiling Taro-Mash Swamp"', desc: 'You fall into a pot of melted taro, soak up the broth, and go completely soft. Tough-guy dignity: gone.' },
+    hotpot_2: { title: '"House-Broth Taste Tester"', desc: 'Tied beside the induction cooker and forced through three pots of cilantro-mixed-veg-taro soup. Your soul ascends.' },
+    shadow_culprit_0: { title: '"Detective Manga Opening Victim"', desc: 'Down before you can uproot. Next morning, classic BGM plays as a kid in glasses declares: "This was no suicide."' },
+    shadow_culprit_1: { title: '"Fishing-Line Torii Locked Room"', desc: 'Hog-tied with locked-room fishing line and hung from the torii. Police spend three hours on how a tree climbed up there.' },
+    shadow_culprit_2: { title: '"Great-Luck Rigging Tree"', desc: 'Subdued just before the police arrive. From now on, you hide every fortune slip that is not "great luck" for the shadow, daily.' },
+  };
+
   function getLang() { return currentLang; }
 
   function setLang(lang) {
-    currentLang = lang === 'ja' ? 'ja' : 'zh';
+    currentLang = ['zh', 'ja', 'en'].includes(lang) ? lang : 'zh';
     localStorage.setItem(LANG_KEY, currentLang);
-    document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'zh-Hant';
+    document.documentElement.lang = currentLang === 'ja' ? 'ja' : currentLang === 'en' ? 'en' : 'zh-Hant';
     document.title = UI_TEXT[currentLang].pageTitle;
   }
 
   function toggleLang() {
-    setLang(currentLang === 'zh' ? 'ja' : 'zh');
+    const order = ['zh', 'ja', 'en'];
+    setLang(order[(order.indexOf(currentLang) + 1) % order.length]);
     return currentLang;
   }
 
@@ -419,14 +677,19 @@
     return typeof val === 'function' ? val(...args) : val;
   }
 
+  const ENEMY_TABLES = { ja: ENEMIES_JA, en: ENEMIES_EN };
+  const ENDING_TABLES = { ja: ENDINGS_JA, en: ENDINGS_EN };
+
   function localizeEnemy(enemy) {
-    if (currentLang !== 'ja' || !ENEMIES_JA[enemy.id]) return enemy;
-    return { ...enemy, ...ENEMIES_JA[enemy.id] };
+    const table = ENEMY_TABLES[currentLang];
+    if (!table || !table[enemy.id]) return enemy;
+    return { ...enemy, ...table[enemy.id] };
   }
 
   function localizeEnding(ending) {
-    if (currentLang !== 'ja' || !ENDINGS_JA[ending.id]) return ending;
-    return { ...ending, ...ENDINGS_JA[ending.id] };
+    const table = ENDING_TABLES[currentLang];
+    if (!table || !table[ending.id]) return ending;
+    return { ...ending, ...table[ending.id] };
   }
 
   // 初始化語系
